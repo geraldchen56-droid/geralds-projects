@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Gerald Chen">
+<meta name="description" content="A showcase of Gerald Chen's research on stable and variable dividend payers.">
+<meta name="theme-color" content="#f1f0ea">
+<title>Two Kinds of Payer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f0ea;
+  --ink:#0b0b0b;
+  --mid:#66655f;
+  --rule:#cdccc3;
+  --tile:#e3e2d9;
+  --pale:#dad9ce;
+  --blue:#2740ff;
+  --orange:#ff4a1c;
+  --f:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --pad:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0e0d;--ink:#f1f0ea;--mid:#a5a49b;--rule:#2e2e2b;--tile:#1c1c1a;--pale:#272725;--blue:#7189ff;--orange:#ff6a3d;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0e0e0d;--ink:#f1f0ea;--mid:#a5a49b;--rule:#2e2e2b;--tile:#1c1c1a;--pale:#272725;--blue:#7189ff;--orange:#ff6a3d;color-scheme:dark;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--f);letter-spacing:-.012em;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.lab{font-size:12px;line-height:14px;letter-spacing:-.02em;color:var(--mid)}
+.up{text-transform:uppercase}
+
+#load{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;transition:transform .8s cubic-bezier(.76,0,.24,1)}
+.js #load{display:block}
+.rm #load{display:none}
+#load.out{transform:translateY(-101%)}
+#load .cols{position:absolute;left:0;right:0;bottom:0;top:0;display:grid;grid-template-columns:repeat(12,1fr)}
+#load .cols i{display:block;background:var(--ink);transform-origin:bottom;transform:scaleY(0);align-self:end;height:100%}
+#load .n{position:absolute;left:var(--pad);bottom:10px;font:800 clamp(88px,34vw,360px)/.8 var(--f);letter-spacing:-.06em;color:var(--bg);mix-blend-mode:difference;color:#fff}
+#load .t{position:absolute;left:var(--pad);top:14px;font-size:12px;color:var(--mid)}
+
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--blue);z-index:50}
+header.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
+header.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+header.bar b{font-weight:700;font-size:13px}
+header.bar nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+header.bar nav a{font-size:12px;text-decoration:none;padding:12px 6px;min-height:44px;display:inline-flex;align-items:center}
+header.bar nav a:hover{text-decoration:underline}header.bar b{white-space:nowrap}header.bar .in>div{display:flex;align-items:center;gap:2px}#mode{background:transparent;border:1px solid var(--ink);min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-size:12px;margin-left:8px;transition:background .25s,color .25s}#mode:hover{background:var(--ink);color:var(--bg)}@media(max-width:620px){#mode{margin-left:2px;padding:0 9px}}@media(max-width:620px){header.bar nav a{padding:12px 9px}header.bar nav .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+.hero{padding-top:10px}
+.hero canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.hero .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px;padding:14px 0 28px;border-top:1px solid var(--ink);margin-top:10px}
+.hero h1{grid-column:1/-1;font:800 clamp(40px,12.5vw,132px)/.92 var(--f);letter-spacing:-.045em;text-transform:uppercase}
+.hero .sub{grid-column:1/-1;max-width:34ch;font-size:16px;line-height:1.3}
+.stat b{display:block;font:800 clamp(30px,8vw,64px)/1 var(--f);letter-spacing:-.05em}
+.stat span{display:block;margin-top:4px}
+@media(min-width:760px){
+  :root{--pad:24px}
+  .hero .meta{grid-template-columns:repeat(12,1fr)}
+  .hero h1{grid-column:1/9}
+  .hero .sub{grid-column:9/13;align-self:end}
+  .hero .stat{grid-column:span 3}
+  .hero .stat.first{grid-column:1/4}
+}
+
+section.ch{border-top:1px solid var(--ink);padding:14px 0 72px}
+.ch .head{display:grid;grid-template-columns:48px 1fr;gap:12px;margin-bottom:28px}
+.ch .head h2{font:800 clamp(38px,11.5vw,120px)/.92 var(--f);letter-spacing:-.05em;text-transform:uppercase;max-width:14ch}
+.ch .head .lab{padding-top:6px}
+@media(min-width:760px){.ch .head{grid-template-columns:repeat(12,1fr)}.ch .head .lab{grid-column:1/3}.ch .head h2{grid-column:3/13}}
+.body{display:grid;gap:24px}
+@media(min-width:760px){.body{grid-template-columns:repeat(12,1fr)}.body>.lead{grid-column:3/8}.body>.side{grid-column:9/13}.body>.full{grid-column:3/13}}
+.lead{font-size:clamp(20px,5.2vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:500}
+.side p{font-size:15px;max-width:36ch}
+
+.rq{display:grid;gap:0;border-top:1px solid var(--rule)}
+.rq div{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.rq b{font-weight:700}
+
+.idx{list-style:none;border-top:1px solid var(--ink)}
+.idx li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;padding:16px 8px;border-bottom:1px solid var(--rule);transition:background .3s}
+.idx li:hover{background:var(--tile)}
+.idx .no{font-size:12px;color:var(--mid);padding-top:3px}
+.idx .tx b{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px}
+.idx .tx span{color:var(--mid);display:block;max-width:44ch}
+.idx .tg{font-size:12px;padding-top:3px;white-space:nowrap}
+
+.split{margin-top:28px}
+.split .tl{display:flex;height:64px;border:1px solid var(--ink)}
+.split .tl div{position:relative;overflow:hidden}
+.split .tl .a{flex:1;border-right:1px solid var(--ink)}
+.split .tl .b{flex:1}
+.split .tl i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,1));z-index:0}
+.split .tl .a i{background:var(--ink)}
+.split .tl .b i{background:var(--blue)}
+.split .yrs{display:flex;justify-content:space-between;margin-top:6px}
+.split .legs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px}.split .legs u{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%}
+.tabs button{background:transparent;border:0;border-right:1px solid var(--ink);padding:12px 16px;min-height:44px;cursor:pointer;font-weight:500;font-size:14px;transition:background .25s,color .25s}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tabs button:hover:not([aria-pressed="true"]){background:var(--tile)}
+
+.idea{display:grid;gap:16px}
+.idea canvas{display:block;width:100%;background:var(--tile)}
+.big{font:800 clamp(64px,22vw,200px)/.85 var(--f);letter-spacing:-.06em}
+.big small{font-size:.28em;letter-spacing:-.03em;font-weight:700;margin-left:.1em}
+.c-blue{color:var(--blue)}.c-orange{color:var(--orange)}
+.idea .read{display:grid;gap:6px}
+@media(min-width:760px){.idea{grid-template-columns:1.3fr 1fr;align-items:end}}
+
+.panel{border-top:1px solid var(--ink);padding-top:16px;margin-top:20px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.ctl label{font-size:13px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mid);margin-top:-8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:transparent;border:1px solid var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;font-size:14px;border-radius:0;transition:background .25s}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:14px}
+.grp{font-size:12px;color:var(--mid);margin-top:6px}
+.b{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:end}
+.b .bl{grid-column:1/-1;font-size:13px}
+.bt{position:relative;height:30px;background:var(--tile)}
+.bt i{position:absolute;left:0;top:0;bottom:0;display:block;color:var(--blue);background-image:repeating-linear-gradient(90deg,currentColor 0 10px,transparent 10px 12px);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.rm .bt i{transition:none}
+.bt.z::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bv{font:800 26px/1 var(--f);letter-spacing:-.04em;min-width:3.2ch;text-align:right}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.kp div{border-top:1px solid var(--ink);padding-top:8px}
+.kp b{display:block;font:800 clamp(34px,9vw,60px)/1 var(--f);letter-spacing:-.05em}
+.note{margin-top:14px;max-width:60ch}
+details{margin-top:18px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:12px 0;font-size:13px;min-height:44px;display:flex;align-items:center}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{color:var(--mid);font-weight:500}
+
+.lim{list-style:none;border-top:1px solid var(--ink)}
+.lim li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px 8px;border-bottom:1px solid var(--rule)}
+.lim li b{font-weight:700;display:block;font-size:17px;letter-spacing:-.025em;line-height:1.15}
+.lim li span span{color:var(--mid);display:block;margin-top:3px}
+
+.cta{padding:48px 0 56px;border-top:1px solid var(--ink)}
+.cta a{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;text-decoration:none;background:var(--ink);color:var(--bg);padding:20px var(--pad) 18px;min-height:120px;transition:background .3s,color .3s}
+.cta a:hover{background:var(--blue)}
+.cta a span{font:800 clamp(40px,12vw,140px)/.9 var(--f);letter-spacing:-.05em;text-transform:uppercase}
+.cta a em{font-style:normal;font-size:clamp(28px,7vw,72px);line-height:1}
+footer{border-top:1px solid var(--ink);padding:14px 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+.rm [data-r]{opacity:1!important;transform:none!important;transition:none!important}
+.js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.js .wipe.in{clip-path:inset(0 0 0 0)}
+.rm .wipe{clip-path:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><span class="t">Loading</span><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="n" id="ln">000</div></div>
+<div id="prog"></div>
+
+<header class="bar"><div class="wrap in"><b><a href="/research#dividend-cuts" style="text-decoration:none">Gerald Chen</a></b><div><nav aria-label="Chapters"><a href="#question">01<span class="t"> Question</span></a><a href="#method">02<span class="t"> Method</span></a><a href="#idea">03<span class="t"> Idea</span></a><a href="#results">04<span class="t"> Results</span></a><a href="#limits">05<span class="t"> Limits</span></a></nav><button type="button" id="mode" aria-pressed="false" aria-label="Dark mode"><span id="modet">Dark</span></button></div></div></header>
+
+<main>
+<div class="wrap hero">
+  <canvas id="hero" role="img" aria-label="The word CUT built from square blocks"></canvas>
+  <div class="meta">
+    <h1>Two kinds of payer</h1>
+    <p class="sub">A dividend cut is not always bad news. A study of who cuts, who does not, and whether the market notices.</p>
+    <div class="stat first"><b data-count="653">653</b><span class="lab">Firms, S&amp;P 500 and S&amp;P 400</span></div>
+    <div class="stat"><b data-count="13849">13,849</b><span class="lab">Payment decisions</span></div>
+    <div class="stat"><b>2019–24</b><span class="lab">Sample years</span></div>
+    <div class="stat"><b data-count="10.7" data-dec="1" data-suf="×">10.7×</b><span class="lab">Cut risk after a raise</span></div>
+  </div>
+</div>
+
+<section class="ch" id="question"><div class="wrap">
+  <div class="head"><span class="lab">01 / Question</span><h2 data-r>Is a cut always bad news?</h2></div>
+  <div class="body">
+    <p class="lead" data-r>Most readers see a cut and expect trouble. Some firms cut as a habit.</p>
+    <div class="side" data-r style="--d:.1s"><p>Blackstone cut in 5 of its 11 payments before 2022. For a firm like this, a cut is routine.</p></div>
+    <div class="full rq" data-r>
+      <div><span class="lab">RQ1</span><span><b>Two groups?</b> Can dividend behaviour sort firms into groups that hold up on data the labels never saw?</span></div>
+      <div><span class="lab">RQ2</span><span><b>Does price care?</b> Does the market react differently to cuts from each group?</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch" id="method"><div class="wrap">
+  <div class="head"><span class="lab">02 / Method</span><h2 data-r>Label first, test later</h2></div>
+  <div class="body">
+    <ol class="full idx">
+      <li data-r><span class="no">01</span><span class="tx"><b>Collect</b><span>Dividend payments for S&amp;P 500 and S&amp;P 400 firms. Special payments removed.</span></span><span class="tg">890 tickers</span></li>
+      <li data-r><span class="no">02</span><span class="tx"><b>Compare</b><span>Each payment against the previous one from the same firm. Raise, hold or cut.</span></span><span class="tg">13,849 decisions</span></li>
+      <li data-r><span class="no">03</span><span class="tx"><b>Label</b><span>Cut in more than 15% of payments before 2022: variable payer. Otherwise: stable payer.</span></span><span class="tg">563 firms</span></li>
+      <li data-r><span class="no">04</span><span class="tx"><b>Test</b><span>Check the labels on 2022 onward. The labels do not change.</span></span><span class="tg">6,265 decisions</span></li>
+      <li data-r><span class="no">05</span><span class="tx"><b>Measure</b><span>Three-month return after each cut, minus the return of SPY.</span></span><span class="tg">71 cuts</span></li>
+    </ol>
+    <div class="full split" id="split">
+      <div class="tl"><div class="a"><i></i></div><div class="b"><i></i></div></div>
+      <div class="yrs lab"><span>2019</span><span>2022</span><span>2025</span></div>
+      <div class="legs"><span><u style="background:var(--ink)"></u>Training: label the firms</span><span><u style="background:var(--blue)"></u>Test: check the labels</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch" id="idea"><div class="wrap">
+  <div class="head"><span class="lab">03 / Key idea</span><h2 data-r>A raise means two things</h2></div>
+  <div class="body">
+    <div class="full">
+      <div class="tabs" role="group" aria-label="Choose a group"><button type="button" data-g="s" aria-pressed="true">Stable payer</button><button type="button" data-g="v" aria-pressed="false">Variable payer</button></div>
+      <div class="idea" style="margin-top:18px">
+        <div><canvas id="grid" role="img" aria-label="One square for each raise in the test period. Squares marked in colour were followed by a cut."></canvas><p class="lab" style="margin-top:8px">One square is one raise, 2022 onward. Coloured squares were followed by a cut. Cut squares come first. Square size differs between the two views.</p></div>
+        <div class="read"><div class="big" id="gbig">2.1<small>%</small></div><p id="gtxt">26 of 1,241 raises were followed by a cut. A raise works like a promise.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch" id="results"><div class="wrap">
+  <div class="head"><span class="lab">04 / Results</span><h2 data-r>Real numbers, your view</h2></div>
+  <div class="body"><div class="full">
+    <div class="tabs" role="group" aria-label="Choose a chart" id="rtabs"><button type="button" data-v="thr" aria-pressed="true">Threshold</button><button type="button" data-v="tr" aria-pressed="false">After each decision</button><button type="button" data-v="mk" aria-pressed="false">Market test</button></div>
+    <div class="panel"><div id="ctl" class="ctl"></div><div id="bars" class="bars" aria-live="polite"></div><div id="kp" class="kp"></div><p class="note" id="note"></p>
+      <details><summary>Show data table</summary><div class="tw"><table id="tbl"></table></div></details></div>
+  </div></div>
+</div></section>
+
+<section class="ch" id="limits"><div class="wrap">
+  <div class="head"><span class="lab">05 / Limits</span><h2 data-r>What it cannot say</h2></div>
+  <div class="body"><ul class="full lim">
+    <li data-r><span class="lab">A</span><span><b>Few variable payers</b><span>20 firms. The headline rests on 11 raise-then-cut events.</span></span></li>
+    <li data-r><span class="lab">B</span><span><b>Low power</b><span>23 variable-payer cuts from 11 firms. Only large price gaps would show.</span></span></li>
+    <li data-r><span class="lab">C</span><span><b>Window starts at the ex-date</b><span>The announcement-day reaction falls outside the three-month window.</span></span></li>
+    <li data-r><span class="lab">D</span><span><b>Survivors only</b><span>Firms that left the indices before 2025 are missing.</span></span></li>
+    <li data-r><span class="lab">E</span><span><b>Association, not cause</b><span>The study does not explain why firms pick one policy.</span></span></li>
+  </ul></div>
+</div></section>
+
+<div class="wrap cta"><a href="/research#dividend-cuts" data-r><span>Back to research</span><em aria-hidden="true">←</em></a></div>
+</main>
+<div class="wrap"><footer><span class="lab">Gerald Chen</span><span class="lab">Dividend policy research, 2019–2024 sample</span></footer></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("js");
+  if(rm)root.classList.add("rm");
+  var BLUE="var(--blue)",ORANGE="var(--orange)",INK,PALE,CB,CO;
+  function readColors(){var c=getComputedStyle(root);INK=c.getPropertyValue("--ink").trim();PALE=c.getPropertyValue("--pale").trim();CB=c.getPropertyValue("--blue").trim();CO=c.getPropertyValue("--orange").trim()}
+  readColors();
+  function $(s,c){return (c||document).querySelector(s)}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+
+  var load=$("#load"),ln=$("#ln"),cols=$$("#load .cols i");
+  function endLoad(){load.classList.add("out");setTimeout(function(){load.style.display="none";start()},850)}
+  var started=false;
+  function start(){if(started)return;started=true;heroGo();reveal();counters()}
+  if(rm){setTimeout(start,0)}else{
+    var t0=performance.now(),dur=1500;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      var v=Math.round(e*100);ln.textContent=("00"+v).slice(-3);
+      cols.forEach(function(c,i){var k=Math.min(1,Math.max(0,e*1.6-i*0.07));c.style.transform="scaleY("+k+")"});
+      if(p<1)requestAnimationFrame(tick);else setTimeout(endLoad,200);
+    })(t0);
+  }
+
+  var prog=$("#prog"),split=$("#split");
+  function onScroll(){
+    var h=root.scrollHeight-innerHeight;
+    prog.style.transform="scaleX("+(h>0?scrollY/h:0)+")";
+    var r=split.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(innerHeight*0.5)));
+    if(rm)p=1;
+    var a=Math.min(1,p*2),b=Math.max(0,p*2-1);
+    $$(".tl .a i",split)[0].style.setProperty("--p",a);
+    $$(".tl .b i",split)[0].style.setProperty("--p",b);
+  }
+  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+
+  function reveal(){
+    var els=$$("[data-r]");
+    if(rm||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(e,i){io.observe(e)});
+  }
+  function counters(){
+    if(rm)return;
+    $$("[data-count]").forEach(function(el){
+      var to=parseFloat(el.getAttribute("data-count")),dec=+(el.getAttribute("data-dec")||0),suf=el.getAttribute("data-suf")||"";
+      var t0=performance.now(),d=1400;
+      (function f(now){
+        var p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3),v=to*e;
+        el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString("en-US"))+suf;
+        if(p<1)requestAnimationFrame(f);
+      })(t0);
+    });
+  }
+
+  var hc=$("#hero"),hx=hc.getContext("2d"),cell,gc,gr,ink,paleCells,vv,heat,delay,wordMask,hstart=0,heroOn=false,ptr=null,dpr=1;
+  function heroBuild(){
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=hc.parentNode.clientWidth;
+    cell=w<600?9:w<1000?12:16;
+    gc=Math.floor(w/cell);
+    var fs=gc*0.62;
+    var off=document.createElement("canvas");
+    var tc=off.getContext("2d");
+    tc.font="800 100px 'Hanken Grotesk',Arial,sans-serif";
+    var tw=tc.measureText("CUT").width;
+    fs=100*(gc*0.96)/tw;
+    gr=Math.ceil(fs*0.74)+4;
+    off.width=gc;off.height=gr;
+    tc=off.getContext("2d");
+    tc.fillStyle="#000";tc.font="800 "+fs+"px 'Hanken Grotesk',Arial,sans-serif";
+    tc.textBaseline="alphabetic";tc.textAlign="center";
+    tc.fillText("CUT",gc/2,gr-2);
+    var d=tc.getImageData(0,0,gc,gr).data;
+    var n=gc*gr;ink=new Uint8Array(n);paleCells=new Uint8Array(n);vv=new Float32Array(n);heat=new Float32Array(n);delay=new Float32Array(n);
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    for(var y=0;y<gr;y++)for(var x=0;x<gc;x++){
+      var i=y*gc+x;ink[i]=d[i*4+3]>110?1:0;
+      if(!ink[i]&&rnd()<0.07)paleCells[i]=1;
+      delay[i]=x*14+rnd()*320+y*6;
+    }
+    hc.width=gc*cell*dpr;hc.height=gr*cell*dpr;
+    hc.style.aspectRatio=(gc*cell)+"/"+(gr*cell);
+    hx.setTransform(dpr,0,0,dpr,0,0);
+    if(rm){for(var j=0;j<n;j++)vv[j]=ink[j];heroDraw()}else if(heroOn){}else heroDraw();
+  }
+  function heroDraw(){
+    hx.clearRect(0,0,gc*cell,gr*cell);
+    var g=cell-1.5;
+    for(var y=0;y<gr;y++)for(var x=0;x<gc;x++){
+      var i=y*gc+x;
+      if(paleCells[i]){hx.fillStyle=PALE;hx.fillRect(x*cell,y*cell,g,g)}
+      var v=vv[i];
+      if(v>0.02){hx.globalAlpha=Math.min(1,v);hx.fillStyle=INK;hx.fillRect(x*cell,y*cell,g,g);hx.globalAlpha=1}
+    }
+  }
+  function heroGo(){
+    if(heroOn)return;heroOn=true;
+    if(rm){heroBuild();return}
+    hstart=performance.now();
+    var last=hstart;
+    (function loop(now){
+      var el=now-hstart,n=gc*gr;
+      for(var i=0;i<n;i++){
+        var rise=el>delay[i]?1:0;
+        var tgt=ink[i]?rise:0;
+        if(heat[i]>0.45)tgt=ink[i]?0:1;
+        if(heat[i]>0)heat[i]=Math.max(0,heat[i]-0.012);
+        vv[i]+=(tgt-vv[i])*0.22;
+      }
+      if(el>2000&&Math.random()<0.5){
+        var k=Math.floor(Math.random()*n);if(ink[k]&&heat[k]<=0)heat[k]=0.6;
+      }
+      heroDraw();
+      requestAnimationFrame(loop);
+    })(hstart);
+  }
+  function heroPtr(e){
+    var r=hc.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*gc,y=(e.clientY-r.top)/r.height*gr;
+    for(var dy=-3;dy<=3;dy++)for(var dx=-3;dx<=3;dx++){
+      var cx=Math.floor(x)+dx,cy=Math.floor(y)+dy;
+      if(cx<0||cy<0||cx>=gc||cy>=gr)continue;
+      if(dx*dx+dy*dy<=10)heat[cy*gc+cx]=1;
+    }
+  }
+  if(!rm){hc.addEventListener("pointermove",heroPtr);hc.addEventListener("pointerdown",heroPtr)}
+  heroBuild();
+  var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){var was=heroOn;heroBuild();if(was){for(var i=0;i<vv.length;i++)vv[i]=ink[i]}},150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var was=heroOn;heroBuild();if(was){for(var i=0;i<vv.length;i++)vv[i]=ink[i]}});
+
+  var G={s:{n:1241,c:26,col:"b",big:"2.1",txt:"26 of 1,241 raises were followed by a cut. A raise works like a promise.",cls:"c-blue"},v:{n:49,c:11,col:"o",big:"22.4",txt:"11 of 49 raises were followed by a cut. A raise is often a peak.",cls:"c-orange"}};
+  var gcv=$("#grid"),gx=gcv.getContext("2d"),gk="s",gt0=0;
+  function gridDraw(prog){
+    var g=G[gk],W=gcv.parentNode.clientWidth,dp=Math.min(2,window.devicePixelRatio||1);
+    var cellS=gk==="s"?(W<600?7:9):(W<600?34:40);
+    var cols2=Math.max(1,Math.floor((W-2)/cellS)),rows2=Math.ceil(g.n/cols2),H=rows2*cellS+2;
+    if(gcv.width!==Math.round(W*dp)||gcv.height!==Math.round(H*dp)||gcv.getAttribute("data-k")!==gk){
+      gcv.width=Math.round(W*dp);gcv.height=Math.round(H*dp);gcv.style.height=H+"px";gcv.setAttribute("data-k",gk);
+    }
+    gx.setTransform(dp,0,0,dp,0,0);gx.clearRect(0,0,W,H);
+    var gap=gk==="s"?1.4:3,sz=cellS-gap;
+    for(var i=0;i<g.n;i++){
+      var x=(i%cols2)*cellS+1,y=Math.floor(i/cols2)*cellS+1;
+      var isCut=i<g.c;
+      var on=rm?1:Math.min(1,Math.max(0,prog*(g.n/ (gk==="s"?500:40))*1.0-(i/g.n)*(g.n/(gk==="s"?500:40))+0.0));
+      if(isCut){gx.fillStyle=g.col==='b'?CB:CO;gx.globalAlpha=1}
+      else{gx.fillStyle=INK;gx.globalAlpha=0.16}
+      if(!rm&&!isCut){var a=Math.min(1,prog*2.2-(i/g.n)*1.2);gx.globalAlpha=0.16*Math.max(0,a)}
+      if(!rm&&isCut){gx.globalAlpha=Math.min(1,Math.max(0,prog*3-1))}
+      gx.fillRect(x,y,sz,sz);
+    }
+    gx.globalAlpha=1;
+  }
+  function gridPlay(){
+    if(rm){gridDraw(1);return}
+    var t0=performance.now();
+    (function f(now){var p=Math.min(1,(now-t0)/1300);gridDraw(p);if(p<1)requestAnimationFrame(f)})(t0);
+  }
+  function setGroup(k){
+    gk=k;var g=G[k];
+    $$(".tabs[aria-label='Choose a group'] button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-g")===k?"true":"false")});
+    var big=$("#gbig");big.className="big "+g.cls;big.innerHTML=g.big+"<small>%</small>";
+    $("#gtxt").textContent=g.txt;gridPlay();
+  }
+  $$(".tabs[aria-label='Choose a group'] button").forEach(function(b){b.addEventListener("click",function(){setGroup(b.getAttribute("data-g"))})});
+  var gseen=false;
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es,io){if(es[0].isIntersecting){gseen=true;setGroup("s");io.disconnect()}},{threshold:.25}).observe(gcv)}else setGroup("s");
+  addEventListener("resize",function(){if(gseen)gridDraw(1)});
+
+  var TH=[[10,30,1.9,20.0,10.6,"1.0 × 10⁻¹⁸"],[12.5,22,2.1,21.6,10.3,"3.2 × 10⁻¹⁶"],[15,20,2.1,22.4,10.7,"5.6 × 10⁻¹⁷"],[20,10,2.1,36.7,17.8,"3.2 × 10⁻²⁹"],[25,7,2.1,45.5,21.3,"1.5 × 10⁻³³"],[30,5,2.1,55.6,26.2,"1.9 × 10⁻⁴¹"]];
+  var TR={stable:{cut:[8.3,50.0,41.7],hold:[0.4,77.5,22.1],raise:[2.1,92.3,5.6]},variable:{cut:[21.7,39.1,39.1],hold:[3.4,76.6,20.0],raise:[22.4,65.3,12.2]}};
+  var view="thr",thrI=2,cur="raise",stat="mean";
+  var ctl=$("#ctl"),bars=$("#bars"),kp=$("#kp"),note=$("#note"),tbl=$("#tbl");
+  function mkBar(label,color,zero){
+    var d=document.createElement("div");d.className="b";
+    d.innerHTML='<span class="bl"></span><span class="bt'+(zero?" z":"")+'"><i></i></span><span class="bv"></span>';
+    d.querySelector(".bl").textContent=label;d.querySelector("i").style.color=color;
+    return d;
+  }
+  function setBar(d,v,max,txt,zero){
+    var i=d.querySelector("i");
+    if(zero){var w=Math.abs(v)/max*50;i.style.width=w+"%";if(v>=0){i.style.left="50%";i.style.right="auto"}else{i.style.left=(50-w)+"%"}}
+    else i.style.width=(v/max*100)+"%";
+    d.querySelector(".bv").textContent=txt;
+  }
+  function animateIn(list){
+    if(rm){list.forEach(function(f){f()});return}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){list.forEach(function(f){f()})})});
+  }
+  function f1(n){return n.toFixed(1)}
+  var thrBars=null;
+  function render(){
+    ctl.innerHTML="";bars.innerHTML="";kp.innerHTML="";thrBars=null;
+    $$("#rtabs button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===view?"true":"false")});
+    if(view==="thr"){
+      ctl.innerHTML='<div style="width:100%"><label for="thr">Threshold for a variable payer: <b id="thrv"></b></label><input id="thr" type="range" min="0" max="5" step="1" value="'+thrI+'"><div class="ticks" aria-hidden="true"><span>10%</span><span>12.5%</span><span>15%</span><span>20%</span><span>25%</span><span>30%</span></div></div>';
+      var a=mkBar("Stable payer: cut rate after a raise",BLUE),b=mkBar("Variable payer: cut rate after a raise",ORANGE);
+      bars.appendChild(a);bars.appendChild(b);
+      kp.innerHTML='<div><b id="k1"></b><span class="lab">Risk ratio</span></div><div><b id="k2"></b><span class="lab">Variable payers (firms)</span></div>';
+      thrBars=[a,b];
+      var upd=function(first){
+        var d=TH[thrI];
+        $("#thrv").textContent=f1(d[0])+"%"+(d[0]===15?" (the paper)":"");
+        setBar(a,d[2],60,f1(d[2])+"%");setBar(b,d[3],60,f1(d[3])+"%");
+        $("#k1").textContent=f1(d[4])+"×";$("#k2").textContent=d[1];
+        note.textContent="p-value as printed: "+d[5]+". The contrast holds at every threshold.";
+      };
+      a.querySelector("i").style.width="0";b.querySelector("i").style.width="0";
+      animateIn([function(){upd(true)}]);
+      $("#thr").addEventListener("input",function(e){thrI=+e.target.value;upd()});
+      tbl.innerHTML="<thead><tr><th>Threshold</th><th>Variable firms</th><th>Stable rate</th><th>Variable rate</th><th>Risk ratio</th><th>p</th></tr></thead><tbody>"+TH.map(function(d){return "<tr><td>"+f1(d[0])+"%</td><td>"+d[1]+"</td><td>"+f1(d[2])+"%</td><td>"+f1(d[3])+"%</td><td>"+f1(d[4])+"×</td><td>"+d[5]+"</td></tr>"}).join("")+"</tbody>";
+    }else if(view==="tr"){
+      ctl.innerHTML='<span class="lab">This payment is a</span><div class="chips"><button type="button" data-c="cut">Cut</button><button type="button" data-c="hold">Hold</button><button type="button" data-c="raise">Raise</button></div>';
+      $$(".chips button",ctl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-c")===cur?"true":"false");b.addEventListener("click",function(){cur=b.getAttribute("data-c");render()})});
+      var fns=[];
+      ["cut","hold","raise"].forEach(function(nx,j){
+        var g=document.createElement("div");g.className="grp";g.textContent="Next payment: "+nx;bars.appendChild(g);
+        [["Stable payer",BLUE,TR.stable[cur][j]],["Variable payer",ORANGE,TR.variable[cur][j]]].forEach(function(r){
+          var el=mkBar(r[0],r[1]);bars.appendChild(el);el.querySelector("i").style.width="0";
+          fns.push(function(){setBar(el,r[2],100,f1(r[2])+"%")});
+        });
+      });
+      animateIn(fns);
+      kp.innerHTML='<div><b>6,048</b><span class="lab">Stable pairs, V = 0.146</span></div><div><b>217</b><span class="lab">Variable pairs, V = 0.251</span></div>';
+      note.textContent={cut:"After a cut, both groups raise about 40% of the time. Variable payers cut again more often.",hold:"After a hold, variable payers cut 3.4% of the time. Stable payers cut 0.4%.",raise:"After a raise, stable payers hold 92.3% of the time. Variable payers cut 22.4%."}[cur];
+      var rows="";["stable","variable"].forEach(function(g){["cut","hold","raise"].forEach(function(d){var r=TR[g][d];rows+="<tr><td>"+g+"</td><td>"+d+"</td><td>"+f1(r[0])+"%</td><td>"+f1(r[1])+"%</td><td>"+f1(r[2])+"%</td></tr>"})});
+      tbl.innerHTML="<thead><tr><th>Group</th><th>This payment</th><th>Next: cut</th><th>Next: hold</th><th>Next: raise</th></tr></thead><tbody>"+rows+"</tbody>";
+    }else{
+      ctl.innerHTML='<span class="lab">Show the</span><div class="chips"><button type="button" data-s="mean">Mean</button><button type="button" data-s="median">Median</button></div>';
+      $$(".chips button",ctl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s")===stat?"true":"false");b.addEventListener("click",function(){stat=b.getAttribute("data-s");render()})});
+      var M={mean:[1.10,0.92],median:[0.16,-0.02]}[stat];
+      var a2=mkBar("Stable-payer cuts (48)",BLUE,true),b2=mkBar("Variable-payer cuts (23)",ORANGE,true);
+      bars.appendChild(a2);bars.appendChild(b2);
+      a2.querySelector("i").style.width="0";b2.querySelector("i").style.width="0";
+      var sg=function(v){return (v>=0?"+":"−")+Math.abs(v).toFixed(2)+"%"};
+      animateIn([function(){setBar(a2,M[0],2,sg(M[0]),true)},function(){setBar(b2,M[1],2,sg(M[1]),true)}]);
+      kp.innerHTML='<div><b>−0.18</b><span class="lab">Difference in mean BHAR, percentage points</span></div><div><b>p = 0.96</b><span class="lab">95% interval −7.8 to +7.4</span></div>';
+      note.textContent="BHAR is 63 trading days after the ex-dividend date, minus SPY. No detectable difference, and the test is weak.";
+      tbl.innerHTML="<thead><tr><th>Group</th><th>Cuts</th><th>Mean BHAR</th><th>Median BHAR</th></tr></thead><tbody><tr><td>Stable payer</td><td>48</td><td>+1.10%</td><td>+0.16%</td></tr><tr><td>Variable payer</td><td>23</td><td>+0.92%</td><td>−0.02%</td></tr></tbody>";
+    }
+  }
+  $$("#rtabs button").forEach(function(b){b.addEventListener("click",function(){view=b.getAttribute("data-v");render()})});
+  render();
+  var mq=window.matchMedia("(prefers-color-scheme: dark)"),mode=$("#mode"),modet=$("#modet");
+  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":mq.matches}
+  function applyTheme(){
+    readColors();
+    var d=isDark();
+    mode.setAttribute("aria-pressed",d?"true":"false");modet.textContent=d?"Light":"Dark";mode.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0e0e0d":"#f1f0ea");
+    if(typeof gseen!=="undefined"&&gseen)gridDraw(1);
+    if(!heroOn||rm)heroDraw();
+  }
+  try{var sv=localStorage.getItem("mode");if(sv==="dark"||sv==="light")root.setAttribute("data-theme",sv)}catch(e){}
+  mode.addEventListener("click",function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("mode",n)}catch(e){}applyTheme()});
+  if(mq.addEventListener)mq.addEventListener("change",function(){if(!root.getAttribute("data-theme"))applyTheme()});
+  applyTheme();
+})();
+</script>
+</body>
+</html>

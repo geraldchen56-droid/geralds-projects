@@ -7,7 +7,12 @@
   var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var UTM = 'utm_source=geralds-projects';
 
-  function withUtm(u) { return /^https?:/.test(u) ? u + (u.indexOf('?') > -1 ? '&' : '?') + UTM : u; }
+  function withUtm(u) {
+    if (!/^https?:/.test(u)) return u;
+    var h = '', i = u.indexOf('#');
+    if (i > -1) { h = u.slice(i); u = u.slice(0, i); }
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + UTM + h;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -152,8 +157,8 @@
   function paperRow(p, i) {
     var acts = '';
     if (p.pdf) acts += '<a class="pill solid" href="' + esc(p.pdf) + '" target="_blank" rel="noopener" data-cursor="Read">Read PDF <span aria-hidden="true">↗</span></a>';
-    (p.links || []).forEach(function (l) {
-      acts += '<a class="pill" href="' + esc(withUtm(l[1])) + '"' + (ext(l[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + ' <span aria-hidden="true">' + (ext(l[1]) ? '↗' : '→') + '</span></a>';
+    (p.links || []).forEach(function (l, k) {
+      acts += '<a class="pill' + (k === 0 && !p.pdf ? ' solid' : '') + '"' + (k === 0 ? ' data-cursor="Explore"' : '') + ' href="' + esc(withUtm(l[1])) + '"' + (ext(l[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + ' <span aria-hidden="true">' + (ext(l[1]) ? '↗' : '→') + '</span></a>';
     });
     return '<article class="row-item rv" id="' + esc(p.slug) + '" style="--d:' + (i % 4) + '">' +
       '<button class="row-btn" type="button" aria-expanded="false" aria-controls="b-' + esc(p.slug) + '" data-cursor="Open">' +

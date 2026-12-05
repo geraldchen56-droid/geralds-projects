@@ -31,8 +31,14 @@
           "extra commitments cheapest-first needs on alternating paths"
         ]
       ],
-      "links": [],
-      "pdf": ""
+      "links": [
+        [
+          "Interactive explainer",
+          "/explainers/best-shot/"
+        ]
+      ],
+      "pdf": "",
+      "explainer": "/explainers/best-shot/"
     },
     {
       "slug": "monte-carlo-black-scholes",
@@ -61,14 +67,15 @@
       "links": [
         [
           "Interactive explainer",
-          "/root-t"
+          "https://root-t.vercel.app/#ch1"
         ],
         [
           "Code",
           "https://github.com/geraldchen56-droid/option-pricer"
         ]
       ],
-      "pdf": ""
+      "pdf": "",
+      "explainer": "https://root-t.vercel.app/#ch1"
     },
     {
       "slug": "loss-aversion-circuit-breakers",
@@ -96,11 +103,16 @@
       ],
       "links": [
         [
+          "Interactive explainer",
+          "/explainers/loss-aversion/"
+        ],
+        [
           "Code",
           "https://github.com/geraldchen56-droid/agent-based-market-simulation"
         ]
       ],
-      "pdf": ""
+      "pdf": "",
+      "explainer": "/explainers/loss-aversion/"
     },
     {
       "slug": "dividend-cuts",
@@ -126,8 +138,14 @@
           "share of firms → share of cuts"
         ]
       ],
-      "links": [],
-      "pdf": ""
+      "links": [
+        [
+          "Interactive explainer",
+          "/explainers/dividend-cuts/"
+        ]
+      ],
+      "pdf": "",
+      "explainer": "/explainers/dividend-cuts/"
     }
   ],
   "refutations": [

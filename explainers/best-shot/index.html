@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commitment Explorer · SIAM Game Theory Lab</title>
+<link rel="stylesheet" href="style.css"><script defer src="pilot.js"></script><script defer src="model.js"></script><script defer src="explorer.js"></script></head>
+<body><header><span class="mark" aria-hidden="true">●─●─●</span> <a href="/research#best-shot-games" style="color:inherit">Gerald Chen · Research</a></header>
+<main><h1>Commitment Explorer</h1>
+<p class="intro">How does requiring one vertex to provide change the most expensive equilibrium on a weighted path?</p>
+<nav aria-label="Choose a path"><button id="five">Five-vertex walkthrough</button><button id="pilotView">12-vertex pilot</button></nav>
+<section class="panel"><div class="controls">
+<label>Placement<select id="mode"></select></label><label>Budget <i>k</i><select id="budget"></select></label>
+</div><p id="source"></p>
+<h2>Weighted path</h2><p id="hint"></p><div id="diagram" tabindex="0" role="group" aria-label="Path diagram, scroll horizontally on small screens"><div id="path"></div></div>
+<p id="error" role="alert"></p>
+<div id="steps" role="group" aria-label="Walkthrough stage"><button>1 · Commit</button><button>2 · Cover</button><button>3 · Residual</button><button>4 · Equilibrium</button></div>
+<p id="story" aria-live="polite"></p></section>
+<section class="panel" aria-live="polite"><h2>Worst-equilibrium cost</h2><div class="costs"><div>Committed<strong id="fixed"></strong></div><div>Residual<strong id="remaining"></strong></div><div>Total<strong id="total"></strong></div></div><p id="witness"></p></section>
+<section id="plot" class="panel" hidden><h2>Optimal worst cost by budget</h2><p>Choose a bar to inspect its exact CSV placement.</p><div id="bars"></div></section>
+<details><summary>How the model works</summary><p>Each provider covers itself and its immediate neighbors. Coverage is worth more to each vertex than its positive provision cost. A commitment forces provision. The planner may commit up to <i>k</i> mutually nonadjacent vertices.</p><p>Remove the committed vertices and their neighbors. Voluntary providers form a maximal independent set on the remaining path segments. Positive weights make every maximum-weight independent set maximal, so adding its cost to the committed cost gives the worst equilibrium. The pilot reports the exact path placement minimizing that total.</p></details>
+<footer>Synthetic inputs · Arbitrary cost units · One-based vertex labels</footer></main></body></html>
