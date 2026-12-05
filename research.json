@@ -319,49 +319,45 @@
     },
     {
       "slug": "randic-hypergraphs",
-      "hidden": true,
       "title": "Randić indices of uniform hypergraphs",
       "conjecture": "Conjecture 5.1(2)",
       "source": "W. Gao, Discrete Math. Lett. 17 (2026)",
       "ref": "Discrete Math. Lett. 17 (2026)",
-      "url": "",
+      "url": "https://doi.org/10.47443/dml.2025.164",
       "area": "Graph theory",
       "witness": "the paw graph, k = 2, m = 4",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Gao conjectured that when C(n, k) < m < C(n+1, k), a k-uniform hypergraph with m hyperedges maximising R + RR has n + 1 vertices whose degrees differ by at most 1. For graphs with 4 edges this forces the 4-cycle, with value 10, but the triangle with a pendant edge (the paw) has value about 10.525. The same construction refutes the statement for every k ≥ 2 with m = k + 2.",
+      "pdf": "/papers/notes/gao_randic_disproof.pdf"
     },
     {
       "slug": "threshold-partitions",
-      "hidden": true,
       "title": "Threshold partitions index: equality is not only for paths",
       "conjecture": "Conjecture 1",
       "source": "P. M. King, MATCH 98 (2027)",
       "ref": "MATCH 98 (2027)",
-      "url": "",
+      "url": "https://doi.org/10.46793/match.98-1.24526",
       "area": "Chemical graph theory",
       "witness": "caterpillar on 34 vertices",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "King conjectured that among trees on n ≥ 6 vertices the path is the unique maximiser of the threshold distance δ, with δ(Pₙ)² = 4(n − 5). A caterpillar on 34 vertices, with sixteen vertices of degree 3 and eighteen leaves, has δ² = 118 > 116. A search over all trees with at most 50 vertices shows that 34 is the smallest order with a strict violation; the uniqueness clause already fails at n = 6.",
+      "pdf": "/papers/notes/king_threshold_disproof.pdf"
     },
     {
       "slug": "laplacian-energy",
-      "hidden": true,
       "title": "Minimum Laplacian energy for a given chromatic number",
       "conjecture": "Conjecture 1",
       "source": "F. Asmat, MATCH 97 (2027)",
       "ref": "MATCH 97 (2027)",
-      "url": "",
+      "url": "https://doi.org/10.46793/match.97-3.10326",
       "area": "Spectral graph theory",
       "witness": "K₆ − e at n = 6, k = 5",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Asmat conjectured that for chromatic number k > 4, the complete graph Kₖ with a path attached has the smallest Laplacian energy among n-vertex graphs. For n = 6 and k = 5, K₆ − e has Laplacian energy 32/3, while the conjectured graph has 38/3. More generally, Kₙ minus n − k disjoint edges does better for all k ≥ 5 and k + 1 ≤ n ≤ 2k.",
+      "pdf": "/papers/notes/asmat_laplacian_disproof.pdf"
     },
     {
       "slug": "shallow-permutations",
-      "hidden": true,
       "title": "The Section 8 bijection for shallow permutations",
       "conjecture": "Joint distribution of (cyc, des + 1) and lrmax",
       "source": "Archer, Geary and Laudone, EJC 33(1) (2026)",
@@ -370,12 +366,11 @@
       "area": "Combinatorics",
       "witness": "the identity permutation",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Archer, Geary and Laudone conjectured a bijection from shallow 132-avoiding to shallow 321-avoiding permutations that keeps the number of cycles and sends des + 1 to the number of left-to-right maxima. No such bijection exists for any n ≥ 2: the identity is the only permutation with n cycles, it lies in both sets, and it has des + 1 = 1 but lrmax = n. A computer check for n ≤ 11 shows that each of the two separate equidistributions does hold.",
+      "pdf": "/papers/notes/shallow_bijection_disproof.pdf"
     },
     {
       "slug": "local-energy",
-      "hidden": true,
       "title": "Locally equienergetic graphs",
       "conjecture": "Conjecture 1",
       "source": "Dede and Popat, MATCH 93 (2025)",
@@ -384,12 +379,11 @@
       "area": "Spectral graph theory",
       "witness": "58 pairs at order 10",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Dede and Popat conjectured that the only connected graphs of the same order with equal local energy are the pairs (Kₙ, Cₙ) with n odd. Two cospectral connected graphs of order 10 with 16 edges, whose vertex-deleted subgraphs are also cospectral, have exactly equal local energy; the Shrikhande graph and K₄ □ K₄ both have local energy 64. An exhaustive search finds 58 such pairs at order 10 and none at smaller orders.",
+      "pdf": "/papers/notes/local_energy_disproof.pdf"
     },
     {
       "slug": "hook-length-bias",
-      "hidden": true,
       "title": "Hook length biases of 2-regular partitions",
       "conjecture": "Conjecture 1.7",
       "source": "Qu and Zang",
@@ -398,22 +392,21 @@
       "area": "Partitions",
       "witness": "k = 10, n = 13",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Qu and Zang conjectured that, for even k ≥ 8, partitions of n into odd parts have at least as many hooks of length k as of length k + 1, except when n = k + 1. For k = 10 and n = 13 there are 5 hooks of length 10 but 6 of length 11, shown by a hand count over the 18 partitions of 13 into odd parts. By computer, every even k from 10 to 40 also fails.",
+      "pdf": "/papers/notes/qu_zang_hook_bias_disproof.pdf"
     },
     {
       "slug": "fullerene-diameters",
-      "hidden": true,
       "title": "Diameters of fullerene graphs do not add up",
       "conjecture": "Conjecture 3",
       "source": "Silva, Nicodemos, Ponciano and Dantas, MATCH 96 (2026)",
       "ref": "MATCH 96 (2026)",
-      "url": "",
+      "url": "https://doi.org/10.46793/match.96-2.32325",
       "area": "Chemical graph theory",
       "witness": "G₂,₄ on 560 vertices",
       "date": "2026-12-05",
-      "summary": "",
-      "pdf": ""
+      "summary": "Silva, Nicodemos, Ponciano and Dantas conjectured that the diameter of the icosahedral fullerene Gᵢ,ⱼ is the sum of the diameters of two smaller fullerenes of the form Gᵢ,ₖᵢ, plus 1. For G₂,₄ on 560 vertices both possible splittings predict 29, but the diameter is 28, a value stated in the paper itself. G₅,₉ on 3020 vertices fails too, so the failure is not limited to j a multiple of i.",
+      "pdf": "/papers/notes/fullerene_diameter_disproof.pdf"
     }
   ]
 }
