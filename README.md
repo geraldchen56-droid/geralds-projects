@@ -7,7 +7,9 @@ My projects page, live at geralds-projects.vercel.app. Push to `main` and Vercel
 - `projects.json`: **the one file to edit.** It controls the order, the sections, how the cards look, and every project's name, links, "why I built it" and "what it does". The `_help` lines at the top explain each setting.
 - `media/`: each project's cover clip, `<slug>.mp4` (864x1080, about 7 s, muted) and its poster `<slug>.jpg`. Free Mixkit footage; sources are in `media/sources.json`.
 - `covers/`: `<slug>-wide.jpg`, a 1440x900 at 2x screenshot of the real site, shown lower on each project page.
-- `index.html`: home page (outline, then the sections). `project.html`: the template every project page uses.
+- `research.json`: **the papers and refutation notes.** Each paper shows its abstract and key numbers; set `"pdf"` only after a journal publishes it. A refutation note with `"hidden": true` stays off the site until you send it to the author; then remove that line and put its stamped PDF in `papers/notes/`.
+- `papers/notes/`: the refutation PDFs, each stamped "© Gerald Chen 2026" with the site address.
+- `index.html` (home), `research.html`, `refutations.html`, `projects.html`, and `project.html` (the template every project page uses). Vercel's clean URLs serve them at `/research`, `/refutations` and `/projects`.
 - `assets/site.js`: reads `projects.json` and draws the pages. `assets/site.css`: the look.
 - `vercel.json`: one rewrite per project slug, so `/edge-lab` opens that project's page.
 

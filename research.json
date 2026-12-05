@@ -1,0 +1,401 @@
+{
+  "_help": [
+    "THIS FILE CONTROLS THE RESEARCH AND REFUTATIONS PAGES.",
+    "ORDER: items show in the order below. Move a block up or down to reorder.",
+    "PAPERS: \"pdf\" is a path such as /papers/my-paper.pdf. Leave it \"\" to show the abstract only (safer while a journal is reviewing the paper).",
+    "REFUTATIONS: \"hidden\": true keeps a note off the site. Use it for notes you have not sent to the conjecture's author yet. Remove the line when you send it, and add its PDF to /papers/notes/.",
+    "\"featured\": true puts a paper or note on the home page."
+  ],
+  "papers": [
+    {
+      "slug": "best-shot-games",
+      "title": "Robust Placement of Committed Providers in Weighted Best-Shot Games on Paths",
+      "short": "Best-shot games",
+      "field": "Game theory · Algorithms",
+      "year": "2026",
+      "status": "Working paper",
+      "venue": "Prepared for SIURO (SIAM Undergraduate Research Online)",
+      "featured": true,
+      "abstract": "A planner can commit at most k providers on a weighted path, with no two adjacent, before players choose. Which commitments make the most expensive equilibrium as cheap as possible? The worst cost reduces to a maximum-weight independent set outside the committed neighbourhoods, which gives an exact dynamic program on paths. With n unit-cost vertices the best guarantee is max{⌈n/3⌉, ⌈(n − k)/2⌉}. With unequal costs, choosing the cheapest vertices can be arbitrarily bad.",
+      "numbers": [
+        [
+          "max{⌈n/3⌉, ⌈(n−k)/2⌉}",
+          "optimal guarantee, unit costs"
+        ],
+        [
+          "∞",
+          "approximation ratio of cheapest-first"
+        ],
+        [
+          "6",
+          "extra commitments cheapest-first needs on alternating paths"
+        ]
+      ],
+      "links": [],
+      "pdf": ""
+    },
+    {
+      "slug": "monte-carlo-black-scholes",
+      "title": "Monte Carlo Call Pricing Against Black–Scholes",
+      "short": "Monte Carlo vs Black–Scholes",
+      "field": "Quantitative finance · Simulation",
+      "year": "2026",
+      "status": "Working paper",
+      "venue": "Prepared for NHSJS (National High School Journal of Science)",
+      "featured": true,
+      "abstract": "How fast does Monte Carlo error shrink when you price a European call, and when do its confidence intervals stop telling the truth? Across seven path counts and 500 runs each, the error falls at the square-root rate. For rare payoffs the intervals fail badly: at strike 140 and 0.1 years, 99.2% of 100,000-path runs see no positive payoff at all. Antithetic sampling and a control variate cut mean squared error by 2.3× and 7.05×.",
+      "numbers": [
+        [
+          "−0.497",
+          "fitted error slope (theory −0.5)"
+        ],
+        [
+          "0.8%",
+          "interval coverage for the rarest payoff"
+        ],
+        [
+          "7.05×",
+          "error cut by a control variate"
+        ]
+      ],
+      "links": [
+        [
+          "Interactive explainer",
+          "/root-t"
+        ],
+        [
+          "Code",
+          "https://github.com/geraldchen56-droid/option-pricer"
+        ]
+      ],
+      "pdf": ""
+    },
+    {
+      "slug": "loss-aversion-circuit-breakers",
+      "title": "Loss-Averse Trend-Followers and Market-Wide Circuit Breakers in a Simulated Limit Order Book Market",
+      "short": "Loss aversion & circuit breakers",
+      "field": "Behavioural finance · Agent-based modelling",
+      "year": "2026",
+      "status": "Working paper",
+      "venue": "Prepared for IJHSR (International Journal of High School Research)",
+      "featured": true,
+      "abstract": "An agent-based limit order book, calibrated to S&P 500 daily returns from 1990 to 2025, tests two questions: do loss-averse trend-followers cause crashes, and does a circuit breaker modelled on NYSE Rule 7.12 stop them? Over 400 runs per setting the crash rate is U-shaped in the loss-averse share. Against a control without loss aversion, loss aversion lowers the crash rate by 22%. The circuit breaker has no detectable effect: its halts last minutes, while crashes unfold over weeks.",
+      "numbers": [
+        [
+          "−22%",
+          "crash rate from loss aversion (95% CI 12–30%)"
+        ],
+        [
+          "0.95",
+          "crash-rate ratio with the circuit breaker"
+        ],
+        [
+          "400",
+          "runs per setting"
+        ]
+      ],
+      "links": [
+        [
+          "Code",
+          "https://github.com/geraldchen56-droid/agent-based-market-simulation"
+        ]
+      ],
+      "pdf": ""
+    },
+    {
+      "slug": "dividend-cuts",
+      "title": "When Is a Dividend Cut Bad News? Classifying Stable and Variable Dividend Payers in U.S. Large- and Mid-Cap Firms, 2019–2024",
+      "short": "When is a dividend cut bad news?",
+      "field": "Empirical finance · Corporate payout",
+      "year": "2026",
+      "status": "Working paper",
+      "venue": "Prepared for the Curieux Academic Journal",
+      "featured": false,
+      "abstract": "A dividend cut is read as bad news, but some firms cut routinely. Using 13,849 payment-to-payment decisions from 653 S&P 500 and S&P 400 firms, firms are classified on pre-2022 data and tested only on later payments. Variable payers are 3.6% of firms but 32% of test-period cuts, and after a raise they cut next 22.4% of the time against 2.1% for stable payers. Returns after cuts are close to zero for both groups; the test has low power.",
+      "numbers": [
+        [
+          "10.7×",
+          "risk ratio of a cut after a raise"
+        ],
+        [
+          "13,849",
+          "dividend decisions"
+        ],
+        [
+          "3.6% → 32%",
+          "share of firms → share of cuts"
+        ]
+      ],
+      "links": [],
+      "pdf": ""
+    }
+  ],
+  "refutations": [
+    {
+      "slug": "oppermann-thresholds",
+      "title": "Explicit thresholds in the k-fold Oppermann conjecture",
+      "conjecture": "Conjecture 17: printed values of N(k)",
+      "source": "Cohen, Conjectures about Primes and Cyclic Numbers",
+      "ref": "arXiv:2508.08335",
+      "url": "https://arxiv.org/abs/2508.08335",
+      "area": "Number theory",
+      "witness": "n = 17: [289, 306] holds one prime",
+      "date": "2026-12-05",
+      "summary": "Cohen lists values of N(k) beyond which the intervals [n² − n, n²] and [n², n² + n] always hold k primes. Ten of the twelve printed values are too small: for n = 17 > N(2) = 16, the interval [289, 306] holds only the prime 293. The existence statement is not affected.",
+      "pdf": "/papers/notes/cohen_oppermann_disproof.pdf",
+      "featured": true
+    },
+    {
+      "slug": "zombie-damage",
+      "title": "Zombie damage can exceed four times the damage on claw-free graphs",
+      "conjecture": "Conjecture 22: zdmg(G) ≤ 4·dmg(G) on claw-free graphs",
+      "source": "Davila, The Zombie Damage Number of a Graph",
+      "ref": "arXiv:2607.16382",
+      "url": "https://arxiv.org/abs/2607.16382",
+      "area": "Graph theory",
+      "witness": "9-vertex graph: zdmg 9 > 8",
+      "date": "2026-12-04",
+      "featured": true,
+      "summary": "A hexagon, one extra vertex and a short path give a claw-free graph on 9 vertices with damage 2 and zombie damage 9. No counterexample has 8 vertices or fewer. A second family shows the ratio has no upper bound.",
+      "pdf": "/papers/notes/zombie_damage_disproof.pdf"
+    },
+    {
+      "slug": "rook-counts",
+      "title": "A permutation grid with 155 rook placements",
+      "conjecture": "Conjecture 3.10: r is a rook count iff r ≠ 4, 12 and r ≢ 3 (mod 4)",
+      "source": "Lewis and Won, Non-attacking rook placements on crossword grids",
+      "ref": "arXiv:2609.03081",
+      "url": "https://arxiv.org/abs/2609.03081",
+      "area": "Combinatorics",
+      "witness": "w = 27481635 → 155 ≡ 3 (mod 4)",
+      "date": "2026-12-04",
+      "featured": true,
+      "summary": "The grid of the permutation 2 7 4 8 1 6 3 5 has exactly 155 rook placements, and 155 ≡ 3 (mod 4). An exhaustive search shows size 8 is the smallest where this happens.",
+      "pdf": "/papers/notes/rook_counts_disproof.pdf"
+    },
+    {
+      "slug": "weighted-burning",
+      "title": "A tree with twenty vertices needs more than ⌈√(n·w_max)⌉ rounds",
+      "conjecture": "Conjecture 3.3: b_w(G) ≤ ⌈√(n·w_max)⌉",
+      "source": "Abdoli Masinan, Ataiy, Mehrabiun and Rahmani, Vertex-Weighted Graph Burning",
+      "ref": "arXiv:2612.02839",
+      "url": "https://arxiv.org/abs/2612.02839",
+      "area": "Graph theory",
+      "witness": "20-vertex tree: b_w = 11 > 10",
+      "date": "2026-12-04",
+      "featured": false,
+      "summary": "Four copies of a 5-vertex path, joined at their middles, all with weight 5: the bound says 10 rounds, a short counting argument shows 11 are needed. No smaller tree works.",
+      "pdf": "/papers/notes/weighted_burning_disproof.pdf"
+    },
+    {
+      "slug": "arrangement-inequality",
+      "title": "The second-variation bound is not sharp",
+      "conjecture": "Conjecture 1.3: N(a, b) = N*(a, b)",
+      "source": "Javaheri, A New Arrangement Inequality",
+      "ref": "arXiv:2610.33653",
+      "url": "https://arxiv.org/abs/2610.33653",
+      "area": "Inequalities",
+      "witness": "x = (7, 5, 6) at (a, b) = (2, 9)",
+      "date": "2026-12-04",
+      "featured": false,
+      "summary": "For (a, b) = (2, 9) the constant vector is a strict local maximum for n = 3, yet x = (7, 5, 6) breaks the inequality by 31,951,886. Every number is an integer you can check by hand.",
+      "pdf": "/papers/notes/javaheri_disproof.pdf"
+    },
+    {
+      "slug": "cube-prime-pairs",
+      "title": "Nine twin pairs above 11³, seven cousin pairs above 12³",
+      "conjecture": "Conjectures 28 and 29: explicit thresholds N(k) for twin and cousin primes between cubes",
+      "source": "Cohen, Conjectures about Primes and Cyclic Numbers",
+      "ref": "arXiv:2508.08335",
+      "url": "https://arxiv.org/abs/2508.08335",
+      "area": "Number theory",
+      "witness": "(11³, 12³) holds only 9 twin pairs",
+      "date": "2026-12-03",
+      "featured": false,
+      "summary": "Four of the printed thresholds are false. The interval (11³, 12³) holds only 9 twin-prime pairs, against N(10) = 11, and (12³, 13³) holds only 7 cousin pairs. Both counts can be checked from a list of primes.",
+      "pdf": "/papers/notes/cube_prime_pairs_disproof.pdf"
+    },
+    {
+      "slug": "spectral-conjecture",
+      "title": "Two diamonds and a path",
+      "conjecture": "Conjecture 2: λ₂ ≤ μ₁ − 2",
+      "source": "Cazenave, Lemmas and Conjectures in Spectral Graph Theory",
+      "ref": "arXiv:2611.03879",
+      "url": "https://arxiv.org/abs/2611.03879",
+      "area": "Spectral graph theory",
+      "witness": "11 vertices, 14 edges",
+      "date": "2026-12-02",
+      "featured": true,
+      "summary": "Two diamonds joined by a path of length 4 give λ₂ − μ₁ + 2 ≈ 0.0232 > 0. Every longer path works too. The proof uses an integer Rayleigh-quotient certificate and an exact rational factorisation.",
+      "pdf": "/papers/notes/spectral_conj2_disproof.pdf"
+    },
+    {
+      "slug": "toda-primes",
+      "title": "Toda primes do not follow Bernoulli denominators",
+      "conjecture": "Conjecture 5.6 (i) and (ii)",
+      "source": "McKean, Toda Primes",
+      "ref": "arXiv:2511.19744",
+      "url": "https://arxiv.org/abs/2511.19744",
+      "area": "Number theory",
+      "witness": "(a, m) = (23, 47) and (11, 5)",
+      "date": "2026-12-02",
+      "featured": false,
+      "summary": "Both parts fail, and both examples can be checked by hand from the divisors of 4324 and 220. A general criterion produces more failures; these are the smallest.",
+      "pdf": "/papers/notes/toda_disproof.pdf"
+    },
+    {
+      "slug": "exponential-remainders",
+      "title": "Normalised remainders of eˣ are not logarithmically absolutely monotonic",
+      "conjecture": "Guess 3",
+      "source": "Shuang, He and Qi, J. Math. Inequal. 19 (2025)",
+      "ref": "J. Math. Inequal. 19 (2025)",
+      "url": "",
+      "area": "Analysis",
+      "witness": "fails for every n ≥ 0",
+      "date": "2026-12-02",
+      "featured": false,
+      "summary": "Both statements fail for every n, even on (0, ∞). The reason is short: a function that is bounded above cannot be convex and increasing with a positive slope. Exact Taylor coefficients give explicit witnesses.",
+      "pdf": "/papers/notes/expremainder_disproof.pdf"
+    },
+    {
+      "slug": "pisot-sequence",
+      "title": "The Pisot sequence L(6, 15) leaves its recurrence at n = 44",
+      "conjecture": "Conjectured recurrences and generating functions",
+      "source": "OEIS A277089 and A277088",
+      "ref": "OEIS A277089",
+      "url": "https://oeis.org/A277089",
+      "area": "Integer sequences",
+      "witness": "n = 44 (and n = 558 for L(5, 12))",
+      "date": "2026-12-02",
+      "featured": false,
+      "summary": "The recurrence holds for n ≤ 43 and fails at n = 44 by exactly 1, certified by one integer division. The companion sequence fails at n = 558. In both, complex roots just outside the unit circle are the cause.",
+      "pdf": "/papers/notes/pisot_L615_disproof.pdf"
+    },
+    {
+      "slug": "petersen-real-rootedness",
+      "title": "The parity conjecture for real-rootedness on generalised Petersen graphs",
+      "conjecture": "Conjecture 4.1: I(GP(n, k), x) is real-rooted iff k is even",
+      "source": "Pandey, Parity-Dependent Real-Rootedness",
+      "ref": "arXiv:2601.03293",
+      "url": "https://arxiv.org/abs/2601.03293",
+      "area": "Graph theory",
+      "witness": "GP(7, 2) ≅ GP(7, 3)",
+      "date": "2026-12-01",
+      "featured": false,
+      "summary": "A classical isomorphism makes the statement contradict itself. Explicit cases fail in both directions, with every root claim certified in exact integer arithmetic.",
+      "pdf": "/papers/notes/petersen_disproof.pdf"
+    },
+    {
+      "slug": "triangle-test",
+      "title": "The prime 3917 fails Rotondo’s triangle test",
+      "conjecture": "Conjecture 115: odd n passes the test iff n is prime or n = 9",
+      "source": "Rotondo, The Prime Puzzles & Problems Connection",
+      "ref": "Conjecture 115",
+      "url": "https://www.primepuzzles.net/conjectures/",
+      "area": "Number theory",
+      "witness": "p = 3917, k = 500",
+      "date": "2026-12-01",
+      "featured": false,
+      "summary": "A congruence mod p³ reduces the test for primes to a question about p-adic valuations. Then 3917² divides G(3417), so the prime 3917 fails at k = 500.",
+      "pdf": "/papers/notes/conjecture115_disproof.pdf"
+    },
+    {
+      "slug": "randic-hypergraphs",
+      "hidden": true,
+      "title": "Randić indices of uniform hypergraphs",
+      "conjecture": "Conjecture 5.1(2)",
+      "source": "W. Gao, Discrete Math. Lett. 17 (2026)",
+      "ref": "Discrete Math. Lett. 17 (2026)",
+      "url": "",
+      "area": "Graph theory",
+      "witness": "the paw graph, k = 2, m = 4",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "threshold-partitions",
+      "hidden": true,
+      "title": "Threshold partitions index: equality is not only for paths",
+      "conjecture": "Conjecture 1",
+      "source": "P. M. King, MATCH 98 (2027)",
+      "ref": "MATCH 98 (2027)",
+      "url": "",
+      "area": "Chemical graph theory",
+      "witness": "caterpillar on 34 vertices",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "laplacian-energy",
+      "hidden": true,
+      "title": "Minimum Laplacian energy for a given chromatic number",
+      "conjecture": "Conjecture 1",
+      "source": "F. Asmat, MATCH 97 (2027)",
+      "ref": "MATCH 97 (2027)",
+      "url": "",
+      "area": "Spectral graph theory",
+      "witness": "K₆ − e at n = 6, k = 5",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "shallow-permutations",
+      "hidden": true,
+      "title": "The Section 8 bijection for shallow permutations",
+      "conjecture": "Joint distribution of (cyc, des + 1) and lrmax",
+      "source": "Archer, Geary and Laudone, EJC 33(1) (2026)",
+      "ref": "arXiv:2412.11999",
+      "url": "https://arxiv.org/abs/2412.11999",
+      "area": "Combinatorics",
+      "witness": "the identity permutation",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "local-energy",
+      "hidden": true,
+      "title": "Locally equienergetic graphs",
+      "conjecture": "Conjecture 1",
+      "source": "Dede and Popat, MATCH 93 (2025)",
+      "ref": "arXiv:2604.14686",
+      "url": "https://arxiv.org/abs/2604.14686",
+      "area": "Spectral graph theory",
+      "witness": "58 pairs at order 10",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "hook-length-bias",
+      "hidden": true,
+      "title": "Hook length biases of 2-regular partitions",
+      "conjecture": "Conjecture 1.7",
+      "source": "Qu and Zang",
+      "ref": "arXiv:2501.13753",
+      "url": "https://arxiv.org/abs/2501.13753",
+      "area": "Partitions",
+      "witness": "k = 10, n = 13",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "fullerene-diameters",
+      "hidden": true,
+      "title": "Diameters of fullerene graphs do not add up",
+      "conjecture": "Conjecture 3",
+      "source": "Silva, Nicodemos, Ponciano and Dantas, MATCH 96 (2026)",
+      "ref": "MATCH 96 (2026)",
+      "url": "",
+      "area": "Chemical graph theory",
+      "witness": "G₂,₄ on 560 vertices",
+      "date": "2026-12-05",
+      "summary": "",
+      "pdf": ""
+    }
+  ]
+}

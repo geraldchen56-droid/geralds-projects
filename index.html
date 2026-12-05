@@ -1,78 +1,98 @@
 <!doctype html>
 <html lang="en" id="top">
 <head>
-<title>Gerald Chen: Projects</title>
-<meta name="description" content="Things Gerald Chen has built to learn, practise and write: trading-interview games, a Monte Carlo option pricer, a behavioural economics blog, a journal, IB revision sites, a mahjong course and a game theory course.">
-<meta property="og:title" content="Gerald Chen: Projects">
-<meta property="og:description" content="Things Gerald Chen has built to learn, practise and write.">
-<meta property="og:type" content="website">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#46441C">
-<script>
-  /* Olive and gold by default; apply a saved light choice before paint. */
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('gp-theme'); } catch (e) {}
-    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<title>Gerald Chen — Research, refutations and projects</title>
+<meta name="description" content="Gerald Chen, an IB Diploma student in Shanghai: research papers in finance and game theory, counterexamples to published maths conjectures, and sites built to learn.">
+<meta property="og:title" content="Gerald Chen — Research, refutations and projects">
+<meta property="og:description" content="Gerald Chen, an IB Diploma student in Shanghai: research papers in finance and game theory, counterexamples to published maths conjectures, and sites built to learn.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F0E0A">
+<script>(function(){var t=null;try{t=localStorage.getItem('gp-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%23615847%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2230%22 fill=%22%23F4CD5C%22 text-anchor=%22middle%22%3EGc%3C/text%3E%3C/svg%3E">
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%230F0E0A%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2232%22 fill=%22%23F4CD5C%22 text-anchor=%22middle%22%3EGc%3C/text%3E%3C/svg%3E">
 </head>
-<body>
-<a class="skip lbl" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
-<header class="site-head grid">
-  <p class="lbl"><a href="/" aria-label="Gerald Chen, all projects"><span>Gerald</span><span>Chen</span></a></p>
-  <a class="mono" href="/" aria-hidden="true" tabindex="-1">G.c.</a>
-  <nav class="lbl nav" aria-label="Site">
-    <button class="btn-text" type="button" data-about-open aria-haspopup="dialog">About</button>
-    <a href="https://github.com/geraldchen56-droid" target="_blank" rel="noopener">GitHub</a>
-  </nav>
-  <div class="clock-wrap">
-    <p class="lbl"><span>Shanghai</span><time class="clock" id="clock">--:--</time></p>
+<body class="home">
+<div class="curtain" aria-hidden="true"></div>
+<a class="lbl" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="Gerald Chen, home"><b>Gerald Chen</b><span class="lbl">©26</span></a>
+  <nav class="lbl" aria-label="Site"><a href="/research">Research</a><a href="/refutations">Refutations</a><a href="/projects">Projects</a><a href="/#about">About</a><a href="https://github.com/geraldchen56-droid" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <div class="right">
+    <p class="lbl clock-l" style="margin:0">Shanghai <time class="clock" id="clock">--:--</time></p>
     <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Switch to light mode"><i></i></button>
+    <button class="menu-btn lbl" type="button" aria-expanded="false">Menu</button>
   </div>
 </header>
-
 <main id="main">
-  <section class="home-hero grid">
-    <h1 class="reveal">Things I&rsquo;ve built to learn, practise and write.</h1>
-  </section>
 
-  <div id="home"></div>
-  <noscript><p class="lbl" style="padding:0 16px">Turn on JavaScript to see the projects.</p></noscript>
-</main>
-<footer class="site-foot grid">
-  <p class="lbl"><span>Gerald Chen</span><span>&copy; 2026</span></p>
-  <p class="lbl mid ps">PS: A lot of my inspiration comes from staring into my ceiling with the music on, give it a try, creativity feels rare in the age of AI.</p>
-  <p class="lbl"><a href="#top">Back to top</a></p>
-</footer>
-
-<dialog class="about" id="about" aria-labelledby="about-title">
-  <div class="site-head grid">
-    <p class="lbl"><span>Gerald</span><span>Chen</span></p>
-    <span class="mono" aria-hidden="true">G.c.</span>
-    <div class="lbl nav"><button class="btn-text" type="button" data-about-close>Close</button></div>
-  </div>
-  <div class="about-body grid">
-    <h2 id="about-title">about</h2>
-    <div class="txt">
-      <p>I'm Gerald, an IB Diploma student who likes economics and maths. I build small sites to understand things properly: how options are priced, how probability really works, and why people make irrational choices. Everything on this page is something I made, and I keep adding to it.</p>
-      <p>Each one has a short note on why I made it and what it does. Note: All of these apps were made with AI assistance (namely Claude), where I write thousands of lines of code then get AI to go through and correct mistakes, I then go through changes and decide if I like the direction that it takes.</p>
-      <p>Built to understand things properly, in a way that rotates the frame of knowledge. Learning with you instead of at you.</p>
-      <p class="small">This page counts visits with Vercel Web Analytics, which does not use cookies. Cover footage is free stock video from Mixkit.</p>
+<section class="hero">
+  <p class="lbl mute scroll-cue">Scroll ↓</p>
+  <h1 aria-label="I research, refute and build.">
+    <span class="row"><span style="--i:0">I research,</span></span>
+    <span class="row"><span style="--i:1"><em>refute</em> &amp; build.</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p class="intro rv" style="--d:3">Gerald Chen, IB Diploma student in Shanghai. Papers on markets, pricing and games; counterexamples to published maths conjectures; and small sites I build to understand things properly.</p>
+    <div class="stats rv" style="--d:4">
+      <a class="stat" href="/research"><b data-count="papers">04</b><span class="lbl mute">Research papers</span></a>
+      <a class="stat" href="/refutations"><b data-count="refutations">12</b><span class="lbl mute">Conjectures refuted</span></a>
+      <a class="stat" href="/projects"><b data-count="projects">11</b><span class="lbl mute">Projects built</span></a>
     </div>
   </div>
-</dialog>
+</section>
+<div class="marquee" id="marquee"></div>
+
+<section class="sec">
+  <div class="pillars">
+    <a class="pillar rv" href="/research" data-cursor="Research"><div class="top lbl"><span>01</span><span class="mute">Papers</span></div><h3>Research</h3><p>Working papers in quantitative finance, behavioural economics and game theory, each with code and data.</p><span class="big" data-count="papers">04</span></a>
+    <a class="pillar rv" style="--d:1" href="/refutations" data-cursor="Refutations"><div class="top lbl"><span>02</span><span class="mute">Counterexamples</span></div><h3>Refutations</h3><p>Short notes that disprove conjectures from recent papers, each checked with exact arithmetic and sent to the authors.</p><span class="big" data-count="refutations">12</span></a>
+    <a class="pillar rv" style="--d:2" href="/projects" data-cursor="Projects"><div class="top lbl"><span>03</span><span class="mute">Sites</span></div><h3>Projects</h3><p>Interactive explainers, revision labs and study tools I made to learn by building.</p><span class="big" data-count="projects">11</span></a>
+  </div>
+</section>
+
+<section class="sec" id="research">
+  <header class="sec-head"><p class="num lbl mute rv">01 — Research</p><h2 class="rv">Selected <em>papers</em></h2><a class="more pill rv" href="/research">All papers →</a></header>
+  <div class="rows" id="papers"></div>
+</section>
+
+<section class="sec" id="refutations">
+  <header class="sec-head"><p class="num lbl mute rv">02 — Refutations</p><h2 class="rv">Conjectures, <em>refuted</em></h2><a class="more pill rv" href="/refutations">All refutations →</a></header>
+  <div class="rows" id="refs"></div>
+</section>
+
+<section class="sec" id="work">
+  <header class="sec-head"><p class="num lbl mute rv">03 — Projects</p><h2 class="rv">Things I’ve <em>built</em></h2><a class="more pill rv" href="/projects">All projects →</a></header>
+  <div id="projects"></div>
+</section>
+<section class="about-sec" id="about">
+  <p class="lbl mute rv">About</p>
+  <p class="lead rv">I’m Gerald, an IB Diploma student in Shanghai who likes <em>economics</em> and <em>maths</em>. I build things to understand them properly, and I test ideas until they <em>break</em>.</p>
+  <div class="cols rv" style="--d:1">
+    <div>
+      <p>I build small sites to understand things properly: how options are priced, how probability really works, and why people make irrational choices. Each project has a short note on why I made it and what it does.</p>
+      <p>Built to understand things properly, in a way that rotates the frame of knowledge. Learning with you instead of at you.</p>
+    </div>
+    <div>
+      <p>Note: All of these apps were made with AI assistance (namely Claude), where I write thousands of lines of code then get AI to go through and correct mistakes, I then go through changes and decide if I like the direction that it takes.</p>
+      <p class="lbl" style="font-size:10px">This site counts visits with Vercel Web Analytics, which does not use cookies. Cover footage is free stock video from Mixkit.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="top">
+    <div class="c1"><p class="lbl mute" style="margin:0 0 10px">Say hello</p><a class="link-arrow" href="mailto:geraldchen56@gmail.com" style="font:400 clamp(20px,2vw,28px)/1.1 var(--serif)">geraldchen56@gmail.com <span class="ar">→</span></a></div>
+    <div class="c2 lbl"><a href="/research">Research</a><a href="/refutations">Refutations</a><a href="/projects">Projects</a><a href="https://github.com/geraldchen56-droid" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="c3"><p class="ps">PS: A lot of my inspiration comes from staring into my ceiling with the music on, give it a try, creativity feels rare in the age of AI.</p></div>
+  </div>
+  <p class="word" aria-hidden="true">Gerald <em>Chen</em></p>
+  <div class="bot lbl"><span>© 2026 · Shanghai</span><a href="#top">Back to top ↑</a></div>
+</footer>
 <script src="/assets/site.js"></script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
