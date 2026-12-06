@@ -410,17 +410,16 @@
     },
     {
       "slug": "merikoski-haukkanen-tossavainen-conj1",
-      "hidden": true,
-      "title": "",
+      "title": "Primes p ≡ 1 (mod q) need not be values of a^(q-1)+a^(q-2)b+…+b^(q-1)",
       "conjecture": "Conjecture 1",
-      "source": "",
+      "source": "J. K. Merikoski, P. Haukkanen, T. Tossavainen, \"The congruence x^n ≡ −a^n (mod m): Solvability and related OEIS sequences\", Notes on Number Theory and Discrete Mathematics 30(3) (2024) 516–529",
       "ref": "Notes Number Theory Discrete Math. 30(3) (2024) 516-529",
-      "url": "",
-      "area": "",
-      "witness": "",
+      "url": "https://nntdm.net/volume-30-2024/number-3/516-529/",
+      "area": "Number theory",
+      "witness": "q = 5, p = 41",
       "date": "2026-12-06",
-      "summary": "",
-      "pdf": ""
+      "summary": "Merikoski, Haukkanen and Tossavainen conjectured that, for odd primes p ≠ q, p ≡ 1 (mod q) holds exactly when p = a^(q−1)+a^(q−2)b+⋯+b^(q−1) for some integers a, b. For q = 5 the prime 41 satisfies 41 ≡ 1 (mod 5), but a^4+a^3b+a^2b^2+ab^3+b^4 = 41 has no integer solution. The same happens for q = 7 with p = 29, while the other direction of the equivalence does hold.",
+      "pdf": "/papers/notes/merikoski-haukkanen-tossavainen-conj1_disproof.pdf"
     }
   ]
 }
