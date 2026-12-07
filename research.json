@@ -434,6 +434,34 @@
       "date": "2026-12-08",
       "summary": "",
       "pdf": ""
+    },
+    {
+      "slug": "yang-zhou-bicyclic-energy",
+      "hidden": true,
+      "title": "",
+      "conjecture": "Conjecture 1",
+      "source": "",
+      "ref": "MATCH Commun. Math. Comput. Chem. 59 (2008) 321-342",
+      "url": "",
+      "area": "",
+      "witness": "",
+      "date": "2026-12-08",
+      "summary": "",
+      "pdf": ""
+    },
+    {
+      "slug": "kraus-dehmer-schutte-ifs-tree",
+      "hidden": true,
+      "title": "",
+      "conjecture": "Conjecture 5.1",
+      "source": "",
+      "ref": "MATCH Commun. Math. Comput. Chem. 70 (2013) 885-900",
+      "url": "",
+      "area": "",
+      "witness": "",
+      "date": "2026-12-08",
+      "summary": "",
+      "pdf": ""
     }
   ]
 }
