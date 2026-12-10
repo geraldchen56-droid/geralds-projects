@@ -356,3 +356,6 @@ body.ready .curtain { transform: scaleY(0); }
 @media (max-width: 860px) { .intro-top h1 { grid-column: 1 / -1; } .intro-top { padding-top: 110px; } .toc a { grid-template-columns: 36px 1fr auto 20px; } }
 .home .sec { padding-top: clamp(70px, 9vw, 130px); }
 .home .sec-head h2 { font-size: clamp(40px, 5.5vw, 88px); }
+/* announcement banner (set in the dashboard) */
+.announce { margin: 0; padding: 10px var(--pad); text-align: center; border-bottom: 1px solid var(--line, currentColor); position: relative; z-index: 5; }
+.announce a { color: inherit; }

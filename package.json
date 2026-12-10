@@ -1,0 +1,7 @@
+{
+  "name": "geralds-projects",
+  "private": true,
+  "type": "module",
+  "description": "Gerald Chen's portfolio: static site + Supabase-backed content and private admin dashboard",
+  "engines": { "node": ">=20" }
+}

@@ -2,7 +2,8 @@
 // Reads supabase/seed/content-bundle.json (built by scripts/migrate-content/build_bundle.py)
 // from GitHub at a pinned commit, uploads hidden-note PDFs to private storage,
 // inserts records that do not exist yet (matched by slug), and binds the owner
-// account. Requires the MIGRATION_TOKEN secret; disabled after use.
+// account. Caller must present a one-time token whose SHA-256 is stored in
+// public.migration_tokens (no API grants; only the service role can read it).
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const REPO = "geraldchen56-droid/geralds-projects";
@@ -23,14 +24,16 @@ function safeEqual(a: string, b: string) {
 }
 
 Deno.serve(async (req) => {
-  const token = Deno.env.get("MIGRATION_TOKEN") ?? "";
-  if (!token || !safeEqual(req.headers.get("x-migration-token") ?? "", token)) return json({ error: "forbidden" }, 403);
-  const { bundle_sha, action } = await req.json();
-  if (!/^[0-9a-f]{40}$/.test(bundle_sha ?? "")) return json({ error: "bundle_sha required" }, 400);
-
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
+  const presented = req.headers.get("x-migration-token") ?? "";
+  if (presented.length < 32) return json({ error: "forbidden" }, 403);
+  const digest = await sha256(new TextEncoder().encode(presented).buffer as ArrayBuffer);
+  const { data: tok } = await db.from("migration_tokens").select("token_sha256, expires_at").eq("token_sha256", digest).maybeSingle();
+  if (!tok || !safeEqual(tok.token_sha256, digest) || new Date(tok.expires_at) < new Date()) return json({ error: "forbidden" }, 403);
+  const { bundle_sha, action } = await req.json();
+  if (!/^[0-9a-f]{40}$/.test(bundle_sha ?? "")) return json({ error: "bundle_sha required" }, 400);
   const log: string[] = [];
   const errors: string[] = [];
 

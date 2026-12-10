@@ -1,56 +1,50 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/edge-lab",
-      "destination": "/project"
-    },
-    {
-      "source": "/root-t",
-      "destination": "/project"
-    },
-    {
-      "source": "/irrational-margin",
-      "destination": "/project"
-    },
-    {
-      "source": "/healing-pages",
-      "destination": "/project"
-    },
-    {
-      "source": "/ib-aahl-lab",
-      "destination": "/project"
-    },
-    {
-      "source": "/study-tracker",
-      "destination": "/project"
-    },
-    {
-      "source": "/mahjong",
-      "destination": "/project"
-    },
-    {
-      "source": "/nuclear",
-      "destination": "/project"
-    },
-    {
-      "source": "/ib-planner",
-      "destination": "/project"
-    },
-    {
-      "source": "/equilibrium",
-      "destination": "/project"
-    },
-    {
-      "source": "/ib-defs-lab",
-      "destination": "/project"
-    }
-  ],
+  "trailingSlash": false,
+  "functions": {
+    "api/site.ts": { "includeFiles": "{project.html,404.html}", "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/site?r=cron", "schedule": "17 3 * * *" }],
   "redirects": [
+    { "source": "/probability-lab", "destination": "/ib-aahl-lab", "permanent": true },
+    { "source": "/admin/", "destination": "/admin", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/public/:path*", "destination": "/api/site?r=public&p=:path*" },
+    { "source": "/sitemap.xml", "destination": "/api/site?r=sitemap" },
+    { "source": "/m/:bucket(public-media|public-documents)/:path*", "destination": "https://fnwkudyzpdxzmvodprtx.supabase.co/storage/v1/object/public/:bucket/:path*" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/:path((?!assets/|vendor/).*)", "destination": "/admin/index.html" },
+    { "source": "/:slug((?!api$|admin$|assets$|media$|papers$|explainers$|covers$|m$)[a-z0-9]+(?:-[a-z0-9]+)*)", "destination": "/api/site?r=page&slug=:slug" }
+  ],
+  "headers": [
     {
-      "source": "/probability-lab",
-      "destination": "/ib-aahl-lab",
-      "permanent": true
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://fnwkudyzpdxzmvodprtx.supabase.co; media-src 'self' blob: https://fnwkudyzpdxzmvodprtx.supabase.co; frame-src 'self' blob: https://fnwkudyzpdxzmvodprtx.supabase.co; connect-src 'self' https://fnwkudyzpdxzmvodprtx.supabase.co wss://fnwkudyzpdxzmvodprtx.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/m/(.*)",
+      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'none'; sandbox" }]
     }
   ]
 }

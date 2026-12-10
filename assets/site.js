@@ -1,5 +1,6 @@
 /* Gerald Chen — shared behaviour for every page.
-   Data: /projects.json (projects) and /research.json (papers + refutations). */
+   Data: /api/public/* (published snapshots from Supabase, same shape as the
+   original projects.json / research.json). */
 (function () {
   var root = document.documentElement;
   var body = document.body;
@@ -56,12 +57,12 @@
   });
 
   /* ---------- Shanghai clock ---------- */
-  var clock = $('clock');
+  var clock = $('clock'), clockTz = 'Asia/Shanghai';
   function tick() {
     if (!clock) return;
     var parts = {};
     try {
-      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false })
+      new Intl.DateTimeFormat('en-GB', { timeZone: clockTz, hour: '2-digit', minute: '2-digit', hour12: false })
         .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
     } catch (e) {
       var d = new Date(Date.now() + 8 * 3600e3);
@@ -102,10 +103,13 @@
   }
 
   /* ---------- project media (poster + clip on hover) ---------- */
+  function posterOf(p) { return p.poster === undefined ? '/media/' + p.slug + '.jpg' : p.poster; }
+  function videoOf(p) { return p.video === undefined ? '/media/' + p.slug + '.mp4' : p.video; }
   function mediaHtml(p, loading, autoplay, cls) {
+    var poster = posterOf(p), video = videoOf(p);
     return '<figure class="media' + (cls ? ' ' + cls : '') + '">' +
-      '<img src="/media/' + esc(p.slug) + '.jpg" alt="" width="864" height="1080" loading="' + loading + '" draggable="false">' +
-      (reduce ? '' : '<video muted loop playsinline preload="' + (autoplay ? 'auto' : 'none') + '" poster="/media/' + esc(p.slug) + '.jpg" aria-hidden="true"' + (autoplay ? ' autoplay' : '') + '><source src="/media/' + esc(p.slug) + '.mp4" type="video/mp4"></video>') +
+      (poster ? '<img src="' + esc(poster) + '" alt="" width="864" height="1080" loading="' + loading + '" draggable="false">' : '') +
+      (reduce || !video ? '' : '<video muted loop playsinline preload="' + (autoplay ? 'auto' : 'none') + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' aria-hidden="true"' + (autoplay ? ' autoplay' : '') + '><source src="' + esc(video) + '" type="' + (/\.webm$/i.test(video) ? 'video/webm' : 'video/mp4') + '"></video>') +
       '</figure>';
   }
   function play(fig) {
@@ -255,6 +259,13 @@
     var desc = document.querySelector('meta[name="description"]'); if (desc) desc.setAttribute('content', p.what);
     var links = '<a class="pill solid" href="' + esc(withUtm(p.url)) + '" target="_blank" rel="noopener">Open ' + esc(p.name) + ' <span aria-hidden="true">↗</span></a>';
     if (p.code) links += '<a class="pill" href="' + esc(p.code) + '" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>';
+    (p.links || []).forEach(function (l) {
+      links += '<a class="pill" href="' + esc(withUtm(l.url)) + '"' + (ext(l.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label) + ' <span aria-hidden="true">' + (ext(l.url) ? '↗' : '→') + '</span></a>';
+    });
+    var wide = p.wide === undefined ? '/covers/' + p.slug + '-wide.jpg' : p.wide;
+    var gallery = (p.gallery || []).map(function (g) {
+      return '<figure class="frame"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy">' + (g.caption ? '<figcaption class="lbl caption">' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
+    }).join('');
     el.innerHTML =
       '<section class="case-top grid">' +
         '<div class="left">' +
@@ -269,11 +280,13 @@
       '</section>' +
       '<section class="case-what grid"><p class="rv">' + esc(p.what) + '</p></section>' +
       '<section class="case-why grid"><p class="lbl rv">Why I built it</p><p class="rv">' + esc(p.why) + '</p><div class="links rv">' + links + '</div></section>' +
-      '<section class="case-wide rv"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(hostOf(p.url)) + '</span></div>' +
-        '<img src="/covers/' + esc(p.slug) + '-wide.jpg" alt="' + esc(p.name) + ' at full width" width="2200" height="1375" loading="lazy"></div>' +
-        '<p class="lbl caption">The live site, as it looks today</p></section>' +
+      (p.long ? '<section class="case-what grid"><p class="rv">' + esc(p.long) + '</p></section>' : '') +
+      (wide ? '<section class="case-wide rv"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(hostOf(p.url)) + '</span></div>' +
+        '<img src="' + esc(wide) + '" alt="' + esc(p.name) + ' at full width" width="2200" height="1375" loading="lazy"></div>' +
+        '<p class="lbl caption">The live site, as it looks today</p></section>' : '') +
+      (gallery ? '<section class="case-wide rv">' + gallery + '</section>' : '') +
       '<section class="case-next grid"><p class="lbl">Next project</p><a class="next" href="/' + esc(nxt.slug) + '" data-cursor="Next">' +
-        '<span class="n">' + esc(nxt.title) + '</span><figure><img src="/media/' + esc(nxt.slug) + '.jpg" alt="" loading="lazy"></figure></a></section>';
+        '<span class="n">' + esc(nxt.title) + '</span><figure>' + (posterOf(nxt) ? '<img src="' + esc(posterOf(nxt)) + '" alt="" loading="lazy">' : '') + '</figure></a></section>';
     var t = $('ctitle');
     var longest = p.title.split(/\s+/).reduce(function (a, w) { return Math.max(a, w.length); }, 0);
     function fit() {
@@ -309,13 +322,94 @@
     });
   }
 
+  /* ---------- site text (managed in the dashboard) ---------- */
+  function em(t) { return esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  function hydrate(site) {
+    if (!site) return;
+    var S = site.settings || {}, P = site.profile || {};
+    var map = { headline: S.homeHeadline, 'intro-label': S.homeIntroLabel, 'about-lead': P.intro,
+      'ai-disclosure': P.aiDisclosure, 'privacy-note': P.privacyNote, ps: P.footer, copyright: P.copyright };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-site]'), function (el) {
+      var k = el.getAttribute('data-site');
+      if (k === 'bio') {
+        var parts = String(P.bio || '').split(/\n\s*\n/);
+        if (P.bio) el.innerHTML = parts.map(function (t) { return '<p>' + em(t) + '</p>'; }).join('');
+      } else if (map[k]) el.innerHTML = em(map[k]);
+    });
+    if (S.clockVisible === false) Array.prototype.forEach.call(document.querySelectorAll('.clock-l'), function (el) { el.style.display = 'none'; });
+    if (S.clockLabel && clock && clock.parentNode.firstChild.nodeType === 3) clock.parentNode.firstChild.nodeValue = S.clockLabel + ' ';
+    if (S.clockTimezone) clockTz = S.clockTimezone;
+    (S.homeSections || []).forEach(function (sec) {
+      var el = $(sec.id === 'projects' ? 'work' : sec.id);
+      if (el && sec.visible === false) el.style.display = 'none';
+    });
+    if (S.announcement) {
+      var bar = document.createElement('p');
+      bar.className = 'lbl announce';
+      bar.setAttribute('role', 'status');
+      bar.innerHTML = S.announcementUrl ? '<a href="' + esc(S.announcementUrl) + '">' + esc(S.announcement) + '</a>' : esc(S.announcement);
+      body.insertBefore(bar, body.firstChild);
+    }
+  }
+
   /* ---------- boot ---------- */
-  function getJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
+  function getJSON(u) { return fetch(u, { headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   var needR = $('papers') || $('refs') || $('marquee') || $('stats');
   var needP = $('projects') || $('case') || $('stats');
-  Promise.all([needR ? getJSON('/research.json') : null, needP ? getJSON('/projects.json') : null]).then(function (res) {
-    var R = res[0], P = res[1];
-    if (R) {
+  var caseSlug = (new URLSearchParams(location.search).get('p') ||
+      location.pathname.replace(/\/+$/, '').split('/').pop() || '').replace(/\.html$/, '').toLowerCase();
+  var url = $('case') ? '/api/public/projects/' + encodeURIComponent(caseSlug)
+    : needR && needP ? '/api/public/home' : needR ? '/api/public/research' : needP ? '/api/public/projects' : '/api/public/settings';
+  /* ---------- owner preview: ?preview=type:id shows the saved draft (needs the workspace sign-in in this browser) ---------- */
+  var previewParam = new URLSearchParams(location.search).get('preview');
+  function previewBanner(text) {
+    var bar = document.createElement('p');
+    bar.className = 'lbl announce';
+    bar.setAttribute('role', 'status');
+    bar.textContent = text;
+    body.insertBefore(bar, body.firstChild);
+  }
+  function withPreview(D) {
+    var m = previewParam && /^(project|paper|refutation|explainer):([0-9a-f-]{36})$/.exec(previewParam);
+    if (!m) return D;
+    return getJSON('/api/public/config').then(function (C) {
+      var ref = new URL(C.supabaseUrl).hostname.split('.')[0], tok = null;
+      try { tok = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null'); } catch (e) { tok = null; }
+      if (!tok || !tok.access_token) throw new Error('signin');
+      return fetch(C.supabaseUrl + '/rest/v1/rpc/preview_payload', { method: 'POST',
+        headers: { apikey: C.publishableKey, authorization: 'Bearer ' + tok.access_token, 'content-type': 'application/json' },
+        body: JSON.stringify({ p_type: m[1], p_id: m[2] }) }).then(function (r) { if (!r.ok) throw new Error('denied'); return r.json(); });
+    }).then(function (pl) {
+      if (!pl) throw new Error('missing');
+      if (pl._error) { previewBanner('Preview not possible: ' + pl._error); return D; }
+      var put = function (list) { if (!list) return; for (var i = 0; i < list.length; i++) if (list[i].slug === pl.slug) { list[i] = pl; return; } list.unshift(pl); };
+      if (m[1] === 'project') {
+        var P = D.projects && !Array.isArray(D.projects) ? D.projects : D;
+        P.projects = (P.projects || []).filter(function (x) { return x.slug !== pl.slug; }).concat([pl]);
+        var placed = (P.sections || []).some(function (s) { return (s.projects || []).indexOf(pl.slug) >= 0; });
+        if (!placed) { var sec = (P.sections || []).filter(function (s) { return s.id === pl.category; })[0]; if (sec) sec.projects.push(pl.slug); }
+      } else {
+        var R = D.research || D;
+        put(m[1] === 'paper' ? R.papers : m[1] === 'refutation' ? R.refutations : R.explainers);
+      }
+      previewBanner('Preview of your saved draft. Only you can see this. It is not public until you press Publish.');
+      return D;
+    }).catch(function (e) {
+      previewBanner(e.message === 'signin' ? 'Preview: sign in to the workspace in this browser first.' : 'Preview could not load (sign in to the workspace again).');
+      return D;
+    });
+  }
+
+  getJSON(url).catch(function (e) {
+    if ($('case') && /404$/.test(e.message)) return getJSON('/api/public/projects');
+    throw e;
+  }).then(withPreview).then(function (D) {
+    var site = D.site || (D.settings && D.profile ? D : null);
+    var R = needR ? (D.research || D) : null;
+    var P = needP ? (D.projects && !Array.isArray(D.projects) ? D.projects : D) : null;
+    hydrate(site);
+    var S = (site && site.settings) || {};
+    if (R && R.papers !== undefined || R && R.refutations !== undefined) {
       var papers = R.papers || [], refs = (R.refutations || []).filter(function (r) { return !r.hidden; });
       var home = body.classList.contains('home');
       var pl = $('papers');
@@ -325,7 +419,8 @@
       }
       var rl = $('refs');
       if (rl) {
-        var rs = home ? refs.slice(0, 5) : refs;
+        var nHome = typeof S.featuredRefutations === 'number' ? S.featuredRefutations : 5;
+        var rs = home ? refs.slice(0, nHome) : refs;
         rl.innerHTML = rs.map(function (r, i) { return refRow(r, i, refs.length); }).join(''); wireRows(rl);
         if ($('filters')) filters($('filters'), rl, refs);
       }
@@ -336,7 +431,7 @@
         if (k === 'refutations') el.textContent = pad(refs.length);
       });
     }
-    if (P) {
+    if (P && P.projects) {
       if ($('projects')) renderProjects(P, $('projects'));
       if ($('case')) renderCase(P, $('case'));
       Array.prototype.forEach.call(document.querySelectorAll('[data-count="projects"]'), function (el) {
@@ -346,7 +441,7 @@
     watch();
   }).catch(function (e) {
     var where = $('papers') || $('refs') || $('projects') || $('case');
-    if (where) where.innerHTML = '<p class="lbl load-err">This list could not load. If you just edited a .json file, check it for a missing comma or quote.</p>';
+    if (where) where.innerHTML = '<p class="lbl load-err">This list could not load. Please refresh the page in a moment.</p>';
     if (window.console) console.error(e);
   });
 

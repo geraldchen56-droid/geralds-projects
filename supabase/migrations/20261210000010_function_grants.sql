@@ -17,3 +17,8 @@ grant usage on schema private to authenticated;
 grant execute on function private.require_owner() to authenticated;
 -- check constraints call these validators as the writing role
 grant execute on function private.valid_url(text), private.valid_slug(text), private.reserved_slug(text) to authenticated, anon;
+-- the service role (edge functions) writes redirects, whose trigger uses the validators
+grant usage on schema private to service_role;
+grant execute on function private.valid_url(text), private.valid_slug(text), private.reserved_slug(text) to service_role;
+-- remove the probe used while testing migration approvals
+drop function if exists private.probe_noop();
