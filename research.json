@@ -200,7 +200,8 @@
       "witness": "n = 9: K₇ with two pendant vertices at one vertex",
       "date": "2026-12-08",
       "summary": "Hamzeh and Réti conjectured that among connected graphs on n ≥ 4 vertices the lollipop graph K_{n−1}+e has the largest IRM2 = M2 − 4m³/n². An exhaustive search confirms this for n = 4 to 8, but for n = 9 the graph K₇ with two pendant vertices at the same vertex gives IRM2 = 19696/81, more than 18193/81 for the lollipop. The same family beats the lollipop for every n ≥ 9.",
-      "pdf": "/papers/notes/hamzeh-reti-irm2-lollipop_disproof.pdf"
+      "pdf": "/papers/notes/hamzeh-reti-irm2-lollipop_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "yang-zhou-bicyclic-energy",
@@ -226,7 +227,8 @@
       "witness": "n = 10, graph6 I?`@?bo{G (13 edges)",
       "date": "2026-12-08",
       "summary": "Kraus, Dehmer and Schutte conjectured that, with the exponential sequence, the graph with minimal sphere-based entropy I_fS is a tree. With the paper's choice k = 1, a 10-vertex graph with two adjacent hubs, four middle vertices and four leaves has I_fS = 2.22444…, below every one of the 106 trees (best 2.22825…). An exhaustive search shows it is the unique minimum on 10 vertices, and 10 is the smallest order where the conjecture fails.",
-      "pdf": "/papers/notes/kraus-dehmer-schutte-ifs-tree_disproof.pdf"
+      "pdf": "/papers/notes/kraus-dehmer-schutte-ifs-tree_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "fan-yu-wang-chromatic-least-eigenvalue",
@@ -239,7 +241,8 @@
       "witness": "n = 9, χ = 8: K₈ plus a vertex joined to 5 vertices, λ_min = −2.0801… < −2.0771…",
       "date": "2026-12-08",
       "summary": "The conjecture that Theorem 3.3 holds for all chromatic numbers fails at n = 9, χ = 8, and for χ = n − 1 at every odd n ≥ 9 and every even n ≥ 24. Exhaustive search shows (9, 8) is the smallest failing case.",
-      "pdf": "/papers/notes/fan-yu-wang-chromatic-least-eigenvalue_disproof.pdf"
+      "pdf": "/papers/notes/fan-yu-wang-chromatic-least-eigenvalue_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "abdian-multicone-complement-das",
@@ -252,7 +255,8 @@
       "witness": "(w, r, s) = (2, 1, 6): complement of K₂ ∇ C₆ has a connected cospectral mate on 8 vertices",
       "date": "2026-12-08",
       "summary": "The conjecture that the complements of K_w ∇ rC_s are determined by their adjacency spectrum fails; the smallest case has 8 vertices. The same search shows Theorem 3.2 misses K_{1,9} (cospectral with K_{3,3} ∪ 4K₁) in its r = 2 case.",
-      "pdf": "/papers/notes/abdian-multicone-complement-das_disproof.pdf"
+      "pdf": "/papers/notes/abdian-multicone-complement-das_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "das-trinajstic-ga-indices",
@@ -265,7 +269,8 @@
       "witness": "K₅ minus two adjacent edges: GA₂ < GA₃; K_{2,3} plus a pendant vertex: GA₁ < GA₂",
       "date": "2026-12-08",
       "summary": "Both links of the conjectured chain fail: the smallest examples have 5 and 6 vertices (exhaustive search to 7 vertices). The tree results of the paper are not affected.",
-      "pdf": "/papers/notes/das-trinajstic-ga-indices_disproof.pdf"
+      "pdf": "/papers/notes/das-trinajstic-ga-indices_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "merikoski-haukkanen-tossavainen-conj1",
@@ -291,7 +296,8 @@
       "witness": "the paw graph, k = 2, m = 4",
       "date": "2026-12-05",
       "summary": "Gao conjectured that when C(n, k) < m < C(n+1, k), a k-uniform hypergraph with m hyperedges maximising R + RR has n + 1 vertices whose degrees differ by at most 1. For graphs with 4 edges this forces the 4-cycle, with value 10, but the triangle with a pendant edge (the paw) has value about 10.525. The same construction refutes the statement for every k ≥ 2 with m = k + 2.",
-      "pdf": "/papers/notes/gao_randic_disproof.pdf"
+      "pdf": "/papers/notes/gao_randic_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "threshold-partitions",
@@ -330,7 +336,8 @@
       "witness": "the identity permutation",
       "date": "2026-12-05",
       "summary": "Archer, Geary and Laudone conjectured a bijection from shallow 132-avoiding to shallow 321-avoiding permutations that keeps the number of cycles and sends des + 1 to the number of left-to-right maxima. No such bijection exists for any n ≥ 2: the identity is the only permutation with n cycles, it lies in both sets, and it has des + 1 = 1 but lrmax = n. A computer check for n ≤ 11 shows that each of the two separate equidistributions does hold.",
-      "pdf": "/papers/notes/shallow_bijection_disproof.pdf"
+      "pdf": "/papers/notes/shallow_bijection_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "local-energy",
@@ -343,7 +350,8 @@
       "witness": "58 pairs at order 10",
       "date": "2026-12-05",
       "summary": "Dede and Popat conjectured that the only connected graphs of the same order with equal local energy are the pairs (Kₙ, Cₙ) with n odd. Two cospectral connected graphs of order 10 with 16 edges, whose vertex-deleted subgraphs are also cospectral, have exactly equal local energy; the Shrikhande graph and K₄ □ K₄ both have local energy 64. An exhaustive search finds 58 such pairs at order 10 and none at smaller orders.",
-      "pdf": "/papers/notes/local_energy_disproof.pdf"
+      "pdf": "/papers/notes/local_energy_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "hook-length-bias",
@@ -369,7 +377,8 @@
       "witness": "G₂,₄ on 560 vertices",
       "date": "2026-12-05",
       "summary": "Silva, Nicodemos, Ponciano and Dantas conjectured that the diameter of the icosahedral fullerene Gᵢ,ⱼ is the sum of the diameters of two smaller fullerenes of the form Gᵢ,ₖᵢ, plus 1. For G₂,₄ on 560 vertices both possible splittings predict 29, but the diameter is 28, a value stated in the paper itself. G₅,₉ on 3020 vertices fails too, so the failure is not limited to j a multiple of i.",
-      "pdf": "/papers/notes/fullerene_diameter_disproof.pdf"
+      "pdf": "/papers/notes/fullerene_diameter_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "tcore-hook-bias",
@@ -382,7 +391,8 @@
       "witness": "n = 93: a₅,₁ = 382 < 384 = a₅,₃",
       "date": "2026-12-05",
       "summary": "Both inequalities fail. For n = 93 the 46 five-core partitions have 382 hooks of length 1 but 384 of length 3. For n = 793 they have 9732 hooks of length 3 but 9746 of length 6. An exhaustive computation shows these are the smallest failures.",
-      "pdf": "/papers/notes/tcore-hook-bias_disproof.pdf"
+      "pdf": "/papers/notes/tcore-hook-bias_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "indicated-total-domination",
@@ -395,7 +405,8 @@
       "witness": "C₈: γ_ti = 6 > 4 = 2α′_ind",
       "date": "2026-12-05",
       "summary": "Henning and Rall asked whether every isolate-free bipartite graph satisfies γ_ti(G) ≤ 2α′_ind(G). For the 8-cycle γ_ti = 6 but α′_ind = 2, so the answer is no. The proof can be checked by hand, and a computer search shows C₈ is the smallest example.",
-      "pdf": "/papers/notes/indicated-total-domination_disproof.pdf"
+      "pdf": "/papers/notes/indicated-total-domination_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "zombie-damage",
@@ -409,7 +420,8 @@
       "date": "2026-12-04",
       "featured": true,
       "summary": "A hexagon, one extra vertex and a short path give a claw-free graph on 9 vertices with damage 2 and zombie damage 9. No counterexample has 8 vertices or fewer. A second family shows the ratio has no upper bound.",
-      "pdf": "/papers/notes/zombie_damage_disproof.pdf"
+      "pdf": "/papers/notes/zombie_damage_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "rook-counts",
@@ -479,7 +491,8 @@
       "date": "2026-12-02",
       "featured": true,
       "summary": "Two diamonds joined by a path of length 4 give λ₂ − μ₁ + 2 ≈ 0.0232 > 0. Every longer path works too. The proof uses an integer Rayleigh-quotient certificate and an exact rational factorisation.",
-      "pdf": "/papers/notes/spectral_conj2_disproof.pdf"
+      "pdf": "/papers/notes/spectral_conj2_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "toda-primes",
@@ -493,7 +506,8 @@
       "date": "2026-12-02",
       "featured": false,
       "summary": "Both parts fail, and both examples can be checked by hand from the divisors of 4324 and 220. A general criterion produces more failures; these are the smallest.",
-      "pdf": "/papers/notes/toda_disproof.pdf"
+      "pdf": "/papers/notes/toda_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "exponential-remainders",
@@ -521,7 +535,8 @@
       "date": "2026-12-02",
       "featured": false,
       "summary": "The recurrence holds for n ≤ 43 and fails at n = 44 by exactly 1, certified by one integer division. The companion sequence fails at n = 558. In both, complex roots just outside the unit circle are the cause.",
-      "pdf": "/papers/notes/pisot_L615_disproof.pdf"
+      "pdf": "/papers/notes/pisot_L615_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "petersen-real-rootedness",
@@ -535,7 +550,8 @@
       "date": "2026-12-01",
       "featured": false,
       "summary": "A classical isomorphism makes the statement contradict itself. Explicit cases fail in both directions, with every root claim certified in exact integer arithmetic.",
-      "pdf": "/papers/notes/petersen_disproof.pdf"
+      "pdf": "/papers/notes/petersen_disproof.pdf",
+      "hidden": true
     },
     {
       "slug": "triangle-test",
@@ -549,7 +565,8 @@
       "date": "2026-12-01",
       "featured": false,
       "summary": "A congruence mod p³ reduces the test for primes to a question about p-adic valuations. Then 3917² divides G(3417), so the prime 3917 fails at k = 500.",
-      "pdf": "/papers/notes/conjecture115_disproof.pdf"
+      "pdf": "/papers/notes/conjecture115_disproof.pdf",
+      "hidden": true
     }
   ]
 }
