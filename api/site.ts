@@ -171,10 +171,10 @@ async function page(slug: string, preview = false): Promise<Response> {
       name: p.name, description: desc, url: canonical, author: { "@type": "Person", name: "Gerald Chen" },
       ...(p.url ? { sameAs: p.url } : {}) }).replace(/</g, "\\u003c")}</script>`,
   ].filter(Boolean).join("\n");
-  let out = tpl("project.html")
-    .replace(/<title>[\s\S]*?<\/title>/, meta)
+  const out = tpl("project.html")
     .replace(/<meta name="description"[^>]*>\s*/, "")
-    .replace(/<meta property="og:(title|description|type)"[^>]*>\s*/g, "");
+    .replace(/<meta property="og:(title|description|type)"[^>]*>\s*/g, "")
+    .replace(/<title>[\s\S]*?<\/title>/, () => meta);
   return html(out, 200, PUBLIC_CACHE, one.visibility === "unlisted" ? { "x-robots-tag": "noindex" } : {});
 }
 
