@@ -42,12 +42,13 @@ h3 { font-size: 20px; }
 .top .search { flex: 1; max-width: 520px; position: relative; }
 .top .search input { width: 100%; }
 .main { padding: 28px 24px 80px; max-width: 1240px; width: 100%; }
-.menu-toggle { display: none; }
+.btn.menu-toggle { display: none; }
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
   .side { position: fixed; inset: 0 30% 0 0; z-index: 40; transform: translateX(-105%); transition: transform .2s; box-shadow: 0 0 0 100vmax rgba(0,0,0,0); }
   body.nav-open .side { transform: none; box-shadow: 0 0 0 100vmax rgba(0,0,0,.5); }
-  .menu-toggle { display: inline-flex; }
+  .btn.menu-toggle { display: inline-flex; }
+  .top .search { order: 10; flex-basis: 100%; max-width: none; }
   .top { padding: 10px 14px; flex-wrap: wrap; }
   .top .hide-sm { display: none; }
   .main { padding: 20px 14px 80px; }
