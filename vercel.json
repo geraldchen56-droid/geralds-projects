@@ -14,8 +14,7 @@
     { "source": "/api/public/:path*", "destination": "/api/site?r=public&p=:path*" },
     { "source": "/sitemap.xml", "destination": "/api/site?r=sitemap" },
     { "source": "/m/:bucket(public-media|public-documents)/:path*", "destination": "https://fnwkudyzpdxzmvodprtx.supabase.co/storage/v1/object/public/:bucket/:path*" },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/:path((?!assets/|vendor/).*)", "destination": "/admin/index.html" },
+    { "source": "/admin/:path*", "destination": "/admin" },
     { "source": "/:slug((?!api$|admin$|assets$|media$|papers$|explainers$|covers$|m$)[a-z0-9]+(?:-[a-z0-9]+)*)", "destination": "/api/site?r=page&slug=:slug" }
   ],
   "headers": [
